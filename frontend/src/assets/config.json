@@ -1,0 +1,7 @@
+{
+  "bidding": 5,
+  "apiUrl": "https://api.ecell.in/ttmm/",
+  "refreshInterval": 2000,
+  "maxBidAmount": 1000,
+  "minBidAmount": 1
+}
