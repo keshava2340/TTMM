@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Django
+backend/.venv/
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+
+# Environment variables and secrets
+!.env.example
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# IDE
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+config.bat
+node_modules

@@ -1,0 +1,26 @@
+<main class="auth-page">
+  <header class="brand-bar">
+    <a class="brand" routerLink="/public"><span class="brand-mark">E</span><span><strong>e-cell</strong><small>IIT BOMBAY</small></span></a>
+    <span class="edition-tag">THE TEN MINUTE MILLION · 2026</span>
+  </header>
+
+  <section class="auth-layout">
+    <section class="login-card">
+      <div class="card-kicker">INVESTOR ACCESS</div>
+      <h1>Welcome back<span>.</span></h1>
+      <p class="card-subtitle">Sign in to enter the live bidding room.</p>
+      <form (ngSubmit)="onLogin()">
+        <label for="username">Username</label>
+        <input id="username" type="text" [(ngModel)]="username" name="username" autocomplete="username" placeholder="Enter your username" required />
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+          <button type="button" class="reveal" (click)="showPassword = !showPassword">{{ showPassword ? 'Hide' : 'Show' }}</button>
+        </div>
+        <button class="primary-button sign-in" type="submit" [disabled]="!username.trim() || !password || isLoading">{{ isLoading ? 'Signing in…' : 'Enter investor portal' }} <span>↗</span></button>
+      </form>
+      <div class="card-foot"><span class="secure-dot"></span> Secure investor access <span class="foot-divider">·</span> <a routerLink="/public">View live dashboard</a></div>
+    </section>
+  </section>
+  <footer class="auth-footer"><span>THE ENTREPRENEURSHIP CELL · IIT BOMBAY</span><span>TTMM 2026</span></footer>
+</main>
