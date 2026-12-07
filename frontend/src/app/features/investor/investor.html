@@ -1,18 +1,183 @@
 <main class="portal-page">
-  <header class="portal-header"><a class="brand" routerLink="/public"><span class="brand-mark">E</span><span><strong>e-cell</strong><small>IIT BOMBAY</small></span></a><div class="header-right"><span class="portal-label">TTMM 2026 <b>INVESTOR PORTAL</b></span><span class="header-separator"></span><span class="investor-greeting">{{ investor?.name || 'Investor' }}</span><button class="logout-button" (click)="logout()">Sign out ↗</button></div></header>
-  <section class="portal-content"><div class="page-intro"><div><p class="eyebrow">THE TEN MINUTE MILLION · DAY {{ portal?.day || '—' }}</p><h1>Investor <em>dashboard</em></h1><p class="intro-copy">Track the live round and manage your funding commitment.</p></div><div class="live-pill" [class.closed]="!biddingLive"><span></span>{{ biddingLive ? 'LIVE BIDDING' : 'ROUND NOT LIVE' }}</div></div>
-    <section class="status-strip"><div class="status-icon">↗</div><div><strong>{{ biddingLive ? 'The bidding room is open' : 'Waiting for the next round' }}</strong><p>{{ biddingLive ? 'You can update your funding commitment while this startup is live.' : 'The portal will update automatically when the team opens the next round.' }}</p></div><span class="auto-refresh">AUTO-REFRESH ON</span></section>
-    <section *ngIf="currentStartup as startup; else noStartup" class="startup-card"><div class="startup-topline"><span class="section-label">CURRENT PITCH</span><span class="startup-day">DAY {{ startup.day }}</span></div><div class="startup-main"><div class="startup-copy"><h2>{{ startup.name }}</h2><p *ngIf="startup.bid_overview">{{ startup.bid_overview }}</p><p *ngIf="!startup.bid_overview" class="muted-copy">Live funding round hosted by E-Cell, IIT Bombay.</p></div><div class="funding-total"><span>TOTAL COMMITTED</span><strong>₹{{ startup.total_bid | number:'1.0-0' }}<small> L</small></strong></div></div>
-      <div class="progress-block"><div class="progress-caption"><span>Funding progress</span><strong>₹{{ startup.total_bid | number:'1.0-0' }}L <i>/ ₹{{ portal?.required_bidding_amount || 0 }}L target</i></strong></div><div class="progress-track"><span [style.width.%]="progress"></span></div><div class="progress-foot"><span>{{ progress | number:'1.0-0' }}% of target reached</span><span>Target: ₹{{ portal?.required_bidding_amount || 0 }}L</span></div></div>
-      <div class="bid-panel"><div><span class="section-label">YOUR COMMITMENT</span><strong class="your-bid">₹{{ currentBid | number:'1.0-0' }}<small> L</small></strong><p>Enter your total bid amount in lakhs.</p></div><form (ngSubmit)="onSubmitBid()"><label for="bidAmount">Bid amount <span>(₹ Lakhs)</span></label><div class="bid-input-row"><div class="amount-input"><span>₹</span><input id="bidAmount" type="number" min="1" step="1" [(ngModel)]="bidAmount" name="bidAmount" placeholder="e.g. 10" /></div><button class="primary-button" type="submit" [disabled]="!biddingLive || !bidAmount || bidAmount < 1 || isSubmitting">{{ isSubmitting ? 'Submitting…' : 'Update bid' }} <span>↗</span></button></div><small class="input-hint">Your latest submitted amount replaces your previous bid.</small></form></div>
+
+  <!-- HEADER -->
+  <header class="portal-header">
+    <a class="brand" routerLink="/public" aria-label="E-Cell IIT Bombay">
+      <img
+        class="brand-logo"
+        src="/ecell-logo.webp"
+        alt="E-Cell IIT Bombay"
+      />
+    </a>
+
+    <div class="header-center">
+      THE ENTREPRENEURSHIP CELL
+    </div>
+
+    <div class="header-right">
+      <div class="investor-profile">
+        <div class="profile-image">
+          <img
+            *ngIf="investor?.image && !profileImageFailed"
+            [src]="getProfileImageUrl(investor?.image)"
+            [alt]="investor?.name || 'Investor'"
+            (error)="profileImageFailed = true"
+          />
+
+          <span *ngIf="!investor?.image || profileImageFailed">
+            {{ investor?.name?.charAt(0) || 'I' }}
+          </span>
+        </div>
+
+        <span class="investor-greeting">
+          {{ investor?.name || 'Investor' }}
+        </span>
+      </div>
+
+      <button class="logout-button" (click)="logout()">
+        SIGN OUT
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN DASHBOARD -->
+  <section class="portal-content">
+
+    <!-- PAGE HEADING -->
+    <div class="page-intro">
+      <div class="heading-content">
+        <p class="eyebrow">
+          THE TEN MINUTE MILLION · DAY {{ portal?.day || '—' }}
+        </p>
+
+        <h1>
+          Investor <em>Dashboard</em>
+        </h1>
+      </div>
+
+      <div class="live-pill" [class.closed]="!biddingLive">
+        <span></span>
+        {{ biddingLive ? 'LIVE BIDDING' : 'ROUND NOT LIVE' }}
+      </div>
+    </div>
+
+    <!-- CURRENT STARTUP -->
+    <section
+      *ngIf="currentStartup as startup; else noStartup"
+      class="startup-card"
+    >
+      <div class="startup-topline">
+        <span class="section-label">CURRENT PITCH</span>
+        <span class="startup-day">DAY {{ startup.day }}</span>
+      </div>
+
+      <!-- STARTUP INFORMATION -->
+      <div class="startup-main">
+        <div class="startup-copy">
+          <h2>{{ startup.name }}</h2>
+
+          <p *ngIf="startup.bid_overview">
+            {{ startup.bid_overview }}
+          </p>
+        </div>
+
+        <div class="funding-total">
+          <span>TOTAL COMMITTED</span>
+          <strong>
+            ₹{{ startup.total_bid | number:'1.0-0' }}<small>L</small>
+          </strong>
+        </div>
+      </div>
+
+      <!-- FUNDING PROGRESS -->
+      <div class="progress-block">
+        <div class="progress-caption">
+          <span>Funding Progress</span>
+        </div>
+
+        <div class="progress-track">
+          <span [style.width.%]="progress"></span>
+        </div>
+
+        <div class="progress-foot">
+          <span>{{ progress | number:'1.0-0' }}% of target reached</span>
+          <span>Target: ₹{{ portal?.required_bidding_amount || 0 }}L</span>
+        </div>
+      </div>
+
+      <!-- INVESTOR COMMITMENT -->
+      <div class="bid-panel">
+        <div class="commitment-info">
+          <span class="section-label">YOUR COMMITMENT</span>
+
+          <strong class="your-bid">
+            ₹{{ currentBid | number:'1.0-0' }}<small>L</small>
+          </strong>
+
+        </div>
+
+        <!-- BID FORM -->
+        <form (ngSubmit)="onSubmitBid()">
+          <label for="bidAmount">
+            Bid Amount <span>(₹ Lakhs)</span>
+          </label>
+
+          <div class="bid-input-row">
+            <div class="amount-input">
+              <span>₹</span>
+
+              <input
+                id="bidAmount"
+                type="number"
+                min="1"
+                step="1"
+                [(ngModel)]="bidAmount"
+                name="bidAmount"
+                placeholder="e.g. 10"
+              />
+            </div>
+
+            <button
+              class="primary-button"
+              type="submit"
+              [disabled]="
+                !biddingLive ||
+                !bidAmount ||
+                bidAmount < 1 ||
+                isSubmitting
+              "
+            >
+              {{ isSubmitting ? 'Submitting...' : 'Update Bid' }}
+              <span>↗</span>
+            </button>
+          </div>
+
+          <small class="input-hint">
+            Your latest bid replaces your previous bid.
+          </small>
+        </form>
+      </div>
     </section>
-    <ng-template #noStartup><section class="empty-state"><div class="empty-symbol">◷</div><span class="section-label">BETWEEN PITCHES</span><h2>No startup is on stage right now.</h2><p>Keep this page open. The next pitch will appear here automatically.</p></section></ng-template>
+
+    <!-- NO ACTIVE STARTUP -->
+    <ng-template #noStartup>
+      <section class="empty-state">
+        <div class="empty-symbol">◷</div>
+        <span class="section-label">BETWEEN PITCHES</span>
+        <h2>No startup is on stage right now.</h2>
+        <p>The next pitch will appear here automatically.</p>
+      </section>
+    </ng-template>
+
+    <!-- FOOTER -->
     <footer class="portal-footer">
-  <span>THE ENTREPRENEURSHIP CELL · IIT BOMBAY</span>
-  <a routerLink="/public" class="public-dashboard-link">
-    <span>VIEW PUBLIC DASHBOARD</span>
-    <span class="dashboard-arrow">↗</span>
-  </a>
-</footer>
+      <span>THE ENTREPRENEURSHIP CELL · IIT BOMBAY</span>
+
+      <a routerLink="/public" class="public-dashboard-link">
+        <span>VIEW PUBLIC DASHBOARD</span>
+        <span class="dashboard-arrow">↗</span>
+      </a>
+    </footer>
+
   </section>
 </main>
