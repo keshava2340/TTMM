@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path("token", views.CustomTokenObtainPairView.as_view(), name="token_obtain"),
@@ -44,3 +46,8 @@ urlpatterns = [
     path("timeline", views.bid_timeline, name="bid_timeline"),
     path("statistics", views.bid_statistics, name="bid_statistics"),
 ]
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
