@@ -1,26 +1,731 @@
-.portal-footer {
+/* =========================================
+   GLOBAL
+========================================= */
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.portal-page {
+  --gold: #e4ad55;
+  --gold-bright: #f2c477;
+  --muted: #aaa69e;
+
+  min-height: 100vh;
+  padding: 0 clamp(18px, 5vw, 84px);
+
+  color: #f4f0e8;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(176, 125, 55, 0.13),
+      transparent 38%
+    ),
+    #10100f;
+
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.portal-header {
+  min-height: 76px;
+
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: block;
+  width: 76px;
+  height: 86px;
+  object-fit: contain;
+}
+
+.header-center {
+  flex: 1 1 auto;
+  margin: 0 28px;
+
+  text-align: center;
+  color: #c2b9aa;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 30px;
+  flex: 0 0 auto;
+}
+
+
+/* =========================================
+   INVESTOR PROFILE
+========================================= */
+
+.investor-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.profile-image {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  border-radius: 50%;
+
+  background: #ffffff;
+  border: none;
+  box-shadow: none;
+}
+
+.profile-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+.profile-image span {
+  color: #17130d;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.investor-greeting {
+  color: #f4f0e8;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   SIGN OUT
+========================================= */
+
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 150px;
+  min-height: 54px;
+  padding: 0 24px;
+
+  color: #17130d;
+
+  background: linear-gradient(
+    135deg,
+    #f4d18d,
+    #dca94f
+  );
+
+  border: 1px solid rgba(255, 230, 180, 0.65);
+  border-radius: 3px;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+  background: linear-gradient(
+    135deg,
+    #ffe2a8,
+    #e8b85e
+  );
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.portal-content {
+  max-width: 1140px;
+  margin: 0 auto;
+
+  /* Reduced from 76px to 38px */
+  padding: 18px 0 0;
+}
+
+
+/* =========================================
+   PAGE INTRO
+========================================= */
+
+.page-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+  margin-bottom: 48px;
+}
+
+.heading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.eyebrow {
+  margin: 0;
+
+  color: #e4ad55;
+
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.page-intro h1 {
+  margin: 0;
+
+  color: #f5f1e9;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(40px, 4vw, 54px);
+  font-weight: 900;
+
+  letter-spacing: -2.5px;
+  line-height: 1.1;
+}
+
+.page-intro h1 em {
+  color: #f2c477;
+  font-style: normal;
+}
+
+
+/* =========================================
+   LIVE STATUS
+========================================= */
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 11px;
+  padding: 15px 20px;
+
+  color: #b8e3c6;
+  background: rgba(38, 105, 69, 0.14);
+
+  border: 1px solid rgba(120, 190, 145, 0.35);
+
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.live-pill span {
+  width: 9px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: #8bd2a5;
+  box-shadow: 0 0 12px rgba(139, 210, 165, 0.65);
+}
+
+.live-pill.closed {
+  color: #efaaa5;
+  background: rgba(150, 48, 42, 0.12);
+  border-color: rgba(190, 75, 65, 0.4);
+}
+
+.live-pill.closed span {
+  background: #e58b83;
+  box-shadow: 0 0 12px rgba(229, 139, 131, 0.55);
+}
+
+
+/* =========================================
+   STARTUP CARD
+========================================= */
+
+.startup-card {
+  padding: 22px 30px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(31, 30, 27, 0.98),
+    rgba(23, 23, 21, 0.98)
+  );
+
+  border: 1px solid rgba(228, 173, 85, 0.22);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
+}
+
+.startup-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.startup-day {
+  padding: 10px 14px;
+
+  color: #c8c0b4;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+
+/* STARTUP DETAILS */
+
+.startup-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.startup-copy {
+  flex: 1;
+}
+
+.startup-copy h2 {
+  margin: 0;
+
+  color: #f5f1e9;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.startup-copy p {
+  margin: 6px 0 0;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.startup-copy .muted-copy {
+  color: #8f8a81;
+}
+
+.funding-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.funding-total span {
+  color: #aaa69e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.funding-total strong {
+  color: var(--gold-bright);
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.funding-total small {
+  font-size: 17px;
+}
+
+
+/* =========================================
+   FUNDING PROGRESS
+========================================= */
+
+.progress-block {
+  padding: 18px 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-bottom: 10px;
+
+  color: #d7d0c5;
+  font-size: 14px;
+}
+
+.progress-caption strong {
+  color: #f4f0e8;
+  font-size: 14px;
+}
+
+.progress-caption i {
+  color: #8f8a81;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #b77d32,
+    #f2c477
+  );
+
+  transition: width 0.4s ease;
+}
+
+.progress-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-top: 8px;
+
+  color: #918b80;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   BID PANEL
+========================================= */
+
+.bid-panel {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+
+  gap: 40px;
+  padding-top: 34px;
+}
+
+.commitment-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.your-bid {
+  margin-top: 8px;
+
+  color: var(--gold-bright);
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.your-bid small {
+  font-size: 17px;
+}
+
+.commitment-info p {
+  margin: 6px 0 0;
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* BID FORM */
+
+.bid-panel form {
+  display: flex;
+  flex-direction: column;
+}
+
+.bid-panel label {
+  margin-bottom: 12px;
+
+  color: #e5dfd5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bid-panel label span {
+  color: #918b80;
+  font-weight: 400;
+}
+
+.bid-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.amount-input {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.amount-input > span {
+  padding-left: 16px;
+
+  color: var(--gold-bright);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.amount-input input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px;
+
+  color: #f5f1e9;
+  background: transparent;
+
+  border: none;
+  outline: none;
+
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.amount-input input::placeholder {
+  color: #777168;
+}
+
+.amount-input:focus-within {
+  border-color: var(--gold);
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+  min-width: 150px;
+  padding: 0 20px;
+
+  color: #17130d;
+
+  background: linear-gradient(
+    135deg,
+    #f4d18d,
+    #dca94f
+  );
+
+  border: 1px solid rgba(255, 230, 180, 0.65);
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #ffe2a8,
+    #e8b85e
+  );
+
+  transform: translateY(-2px);
+}
+
+.primary-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.primary-button span {
+  font-size: 18px;
+}
+
+.input-hint {
+  margin-top: 12px;
+
+  color: #8f8a81;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+  min-height: 320px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+  text-align: center;
+
+  background: linear-gradient(
+    145deg,
+    rgba(31, 30, 27, 0.98),
+    rgba(23, 23, 21, 0.98)
+  );
+
+  border: 1px solid rgba(228, 173, 85, 0.19);
+}
+
+.empty-symbol {
+  margin-bottom: 22px;
+  color: var(--gold-bright);
+  font-size: 42px;
+}
+
+.empty-state h2 {
+  margin: 18px 0 10px;
+
+  color: #f5f1e9;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 25px;
+}
+
+.empty-state p {
+  max-width: 500px;
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.portal-footer {
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
   gap: 20px;
   flex-wrap: wrap;
+
+  margin-top: 40px;
   padding: 28px 0;
+
+  border-top: 1px solid rgba(228, 173, 85, 0.28);
+
+  color: #c4b9a7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
 .public-dashboard-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 16px;
   padding: 16px 26px;
-  background: linear-gradient(135deg, #f5a623, #d97819);
+
   color: #17120c;
+
+  background: linear-gradient(
+    135deg,
+    #f5a623,
+    #d97819
+  );
+
   border: 1px solid #ffc45c;
-  border-radius: 5px;
-  font-size: 14px;
+  border-radius: 3px;
+
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
+
   text-decoration: none;
+
   box-shadow: 0 0 22px rgba(245, 166, 35, 0.18);
   transition: all 0.25s ease;
 }
@@ -36,13 +741,1117 @@
   font-weight: 900;
 }
 
-@media (max-width: 600px) {
-  .portal-footer {
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .portal-content {
+    padding-top: 27px;
+  }
+
+  .startup-card {
+    padding: 22px;
+  }
+
+  .bid-panel {
+    gap: 20px;
+  }
+
+  .header-right {
+    gap: 18px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .portal-page {
+    padding: 0 18px;
+  }
+
+  .portal-header {
+    min-height: 68px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 54px;
+    height: 66px;
+  }
+
+  .header-center {
+    display: none;
+  }
+
+  .header-right {
+    gap: 5px;
+  }
+
+  .investor-profile {
+    gap: 8px;
+  }
+
+  .profile-image {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .profile-image span {
+    font-size: 17px;
+  }
+
+  .investor-greeting {
+    font-size: 12px;
+  }
+
+  .logout-button {
+    min-width: auto;
+    min-height: 42px;
+    padding: 0 12px;
+
+    font-size: 10px;
+    letter-spacing: 0.7px;
+  }
+
+  .portal-content {
+    padding-top: 14px;
+  }
+
+  .page-intro {
+    align-items: flex-start;
     flex-direction: column;
-    align-items: stretch;
+
+    gap: 22px;
+    margin-bottom: 30px;
+  }
+
+  .heading-content {
+    gap: 12px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.8px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(34px, 7vw, 44px);
+  }
+
+  .startup-card {
+    padding: 18px 16px;
+  }
+
+  .startup-topline {
+    margin-bottom: 10px;
+  }
+
+  .startup-main {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 24px;
+    padding-bottom: 25px;
+  }
+
+  .startup-copy h2 {
+    font-size: 28px;
+  }
+
+  .funding-total {
+    align-items: flex-start;
+  }
+
+  .funding-total strong {
+    font-size: 32px;
+  }
+
+  .progress-block {
+    padding: 18px 0;
+  }
+
+  .progress-caption {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .progress-foot {
+    font-size: 10px;
+  }
+
+  .bid-panel {
+    grid-template-columns: 1fr;
+
+    gap: 28px;
+    padding-top: 25px;
+  }
+
+  .your-bid {
+    font-size: 32px;
+  }
+
+  .bid-input-row {
+    flex-direction: column;
+  }
+
+  .amount-input {
+    min-height: 52px;
+  }
+
+  .primary-button {
+    min-height: 50px;
+    width: 100%;
+  }
+
+  .empty-state {
+    min-height: 280px;
+    padding: 25px 18px;
+  }
+
+  .empty-state h2 {
+    font-size: 21px;
+  }
+
+  .portal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 18px 0;
+
+    font-size: 10px;
+    letter-spacing: 1.2px;
   }
 
   .public-dashboard-link {
     width: 100%;
+    padding: 14px 18px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .portal-page {
+    padding: 0 12px;
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 60px;
+  }
+
+  .header-right {
+    gap: 8px;
+  }
+
+  .investor-greeting {
+    font-size: 11px;
+  }
+
+  .profile-image {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .logout-button {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+}
+
+/* =========================================
+   LAPTOP VIEWPORT FIT
+   ========================================= */
+
+@media (min-width: 901px) {
+  .portal-page {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .portal-header {
+    min-height: 76px;
+  }
+
+  .portal-content {
+    padding-top: 16px;
+  }
+
+  .page-intro {
+    margin-bottom: 16px;
+  }
+
+  .heading-content {
+    gap: 4px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.8px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(40px, 4vw, 52px);
+    line-height: 1.05;
+  }
+
+  .startup-card {
+    padding: 20px 28px;
+  }
+
+  .startup-topline {
+    margin-bottom: 8px;
+  }
+
+  .startup-main {
+    padding-bottom: 14px;
+  }
+
+  .startup-copy h2 {
+    font-size: 36px;
+    line-height: 1.12;
+  }
+
+  .startup-copy p {
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .progress-block {
+    padding: 15px 0 16px;
+  }
+
+  .progress-caption {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .progress-foot {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+
+  .bid-panel {
+    gap: 28px;
+    padding-top: 15px;
+  }
+
+  .your-bid {
+    margin-top: 6px;
+    font-size: 36px;
+  }
+
+  .commitment-info p {
+    margin-top: 5px;
+    font-size: 13px;
+  }
+
+  .bid-panel label {
+    margin-bottom: 7px;
+    font-size: 14px;
+  }
+
+  .amount-input input {
+    padding: 11px 12px;
+    font-size: 17px;
+  }
+
+  .input-hint {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .portal-footer {
+    min-height: 52px;
+    margin-top: 12px;
+    padding: 10px 0;
+  }
+
+  .public-dashboard-link {
+    padding: 10px 16px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .portal-header {
+    min-height: 66px;
+  }
+
+  .brand-logo {
+    width: 56px;
+    height: 62px;
+  }
+
+  .portal-content {
+    padding-top: 10px;
+  }
+
+  .page-intro {
+    margin-bottom: 10px;
+  }
+
+  .page-intro h1 {
+    font-size: 42px;
+  }
+
+  .startup-card {
+    padding: 16px 24px;
+  }
+
+  .startup-topline {
+    margin-bottom: 5px;
+  }
+
+  .startup-main {
+    padding-bottom: 10px;
+  }
+
+  .startup-copy h2 {
+    font-size: 33px;
+  }
+
+  .progress-block {
+    padding: 11px 0 12px;
+  }
+
+  .bid-panel {
+    padding-top: 11px;
+  }
+
+  .your-bid {
+    font-size: 32px;
+  }
+
+  .portal-footer {
+    margin-top: 8px;
+    padding: 7px 0;
+  }
+}
+
+
+/* =========================================
+   REFINED SPACING AND TYPOGRAPHY
+   ========================================= */
+
+/* Give the page heading more breathing room below the header. */
+@media (min-width: 651px) {
+  .portal-content {
+    padding-top: 30px;
+  }
+
+  .page-intro {
+    margin-bottom: 24px;
+  }
+
+  .heading-content {
+    gap: 7px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(48px, 4.2vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+  }
+
+  .startup-card {
+    padding: 25px 32px;
+  }
+
+  /* Keep the startup name visually close to CURRENT PITCH. */
+  .startup-topline {
+    margin-bottom: 7px;
+  }
+
+  .startup-main {
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 19px;
+  }
+
+  .startup-copy {
+    padding-top: 0;
+  }
+
+  .startup-copy h2 {
+    margin-top: 0;
+    font-size: 40px;
+    line-height: 1.2;
+    letter-spacing: -1.1px;
+  }
+
+  .startup-copy p {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 1.8px;
+  }
+
+  .startup-day {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .funding-total {
+    gap: 8px;
+  }
+
+  .funding-total span {
+    font-size: 11px;
+  }
+
+  .funding-total strong {
+    font-size: 40px;
+  }
+
+  .progress-caption {
+    font-size: 15px;
+  }
+
+  .progress-caption strong {
+    font-size: 15px;
+  }
+
+  .progress-foot {
+    font-size: 12px;
+  }
+
+  .commitment-info p {
+    font-size: 14px;
+  }
+
+  .bid-panel label {
+    font-size: 14px;
+  }
+
+  .amount-input input {
+    font-size: 17px;
+  }
+
+  .primary-button {
+    font-size: 13px;
+  }
+
+  .input-hint {
+    font-size: 12px;
+  }
+
+  .portal-footer {
+    margin-top: 18px;
+    padding: 15px 0;
+    font-size: 13px;
+  }
+
+  .public-dashboard-link {
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+}
+
+/* Smaller laptop heights: retain breathing room while keeping the layout compact. */
+@media (min-width: 901px) and (max-height: 800px) {
+  .portal-content {
+    padding-top: 22px;
+  }
+
+  .page-intro {
+    margin-bottom: 16px;
+  }
+
+  .page-intro h1 {
+    font-size: 50px;
+  }
+
+  .startup-card {
+    padding: 19px 26px;
+  }
+
+  .startup-topline {
+    margin-bottom: 5px;
+  }
+
+  .startup-main {
+    padding-bottom: 13px;
+  }
+
+  .startup-copy h2 {
+    font-size: 36px;
+  }
+
+  .progress-block {
+    padding: 13px 0 14px;
+  }
+
+  .bid-panel {
+    padding-top: 13px;
+  }
+
+  .portal-footer {
+    margin-top: 12px;
+    padding: 9px 0;
+  }
+}
+
+/* Mobile: add some breathing room and keep text comfortably readable. */
+@media (max-width: 650px) {
+  .portal-content {
+    padding-top: 24px;
+  }
+
+  .page-intro {
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .heading-content {
+    gap: 8px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(36px, 8vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+  }
+
+  .startup-topline {
+    margin-bottom: 9px;
+  }
+
+  .startup-main {
+    gap: 16px;
+    padding-bottom: 18px;
+  }
+
+  .startup-copy h2 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .startup-copy p {
+    font-size: 14px;
+  }
+
+  .progress-caption,
+  .progress-caption strong {
+    font-size: 13px;
+  }
+
+  .progress-foot {
+    font-size: 11px;
+  }
+
+  .commitment-info p {
+    font-size: 13px;
+  }
+
+  .input-hint {
+    font-size: 11px;
+  }
+}
+
+
+/* Latest funding and commitment refinements */
+.progress-caption {
+  justify-content: flex-start;
+}
+
+.progress-foot {
+  font-size: 14px;
+  color: #b8b2a7;
+}
+
+.progress-foot span:last-child {
+  color: #f2c477;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.your-bid {
+  color: #9fd6b2;
+}
+
+@media (max-width: 650px) {
+  .progress-foot {
+    font-size: 12px;
+  }
+
+  .progress-foot span:last-child {
+    font-size: 13px;
+  }
+}
+
+
+/* Keep the E-Cell logo comfortably clear of the header divider. */
+.portal-header {
+  min-height: 88px;
+  padding-bottom: 8px;
+}
+
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+@media (max-width: 650px) {
+  .portal-header {
+    min-height: 78px;
+    padding-bottom: 6px;
+  }
+
+  .brand-logo {
+    width: 52px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo {
+    width: 46px;
+    height: 52px;
+  }
+}
+
+
+/* =========================================================
+   FINAL VISUAL PASS
+   Cleaner hierarchy, restrained accents and clearer controls
+   ========================================================= */
+
+.portal-page {
+  --gold: #d9ad62;
+  --gold-bright: #e7bd76;
+  --muted: #aaa99f;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(176, 125, 55, 0.08), transparent 42%),
+    #111210;
+}
+
+.portal-header {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.header-center {
+  color: #c9c5bc;
+  font-size: 13px;
+  letter-spacing: 2.2px;
+}
+
+.investor-greeting {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.logout-button {
+  min-width: 132px;
+  min-height: 48px;
+  background: #e4bd70;
+  border: 1px solid #e4bd70;
+  box-shadow: none;
+  font-size: 12px;
+}
+
+.logout-button:hover {
+  background: #efcc88;
+  transform: translateY(-1px);
+}
+
+.portal-content {
+  max-width: 1120px;
+}
+
+.page-intro {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: #d9ad62;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.page-intro h1 {
+  font-size: clamp(44px, 4.2vw, 58px);
+  letter-spacing: -2px;
+  line-height: 1.08;
+}
+
+.page-intro h1 em {
+  color: #e7bd76;
+}
+
+.live-pill {
+  padding: 12px 17px;
+  color: #a9d5b7;
+  background: rgba(66, 116, 81, 0.12);
+  border-color: rgba(132, 185, 148, 0.28);
+  font-size: 12px;
+  letter-spacing: 1.1px;
+}
+
+.startup-card {
+  background: #1a1b18;
+  border: 1px solid #34352f;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18);
+}
+
+.section-label {
+  color: #d9ad62;
+  font-size: 12px;
+  letter-spacing: 1.7px;
+}
+
+.startup-day {
+  color: #c5c2b9;
+  border-color: #3b3c35;
+  font-size: 12px;
+}
+
+.startup-copy h2 {
+  color: #f1f0eb;
+  font-size: 39px;
+  letter-spacing: -1.1px;
+}
+
+.startup-copy p {
+  color: #aaa99f;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.funding-total span {
+  color: #aaa99f;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+}
+
+.funding-total strong {
+  color: #e7bd76;
+  font-size: 40px;
+}
+
+.startup-main,
+.progress-block {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.progress-caption {
+  color: #e2dfd7;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 9px;
+  background: #343530;
+  border-radius: 2px;
+}
+
+.progress-track span {
+  background: #d9ad62;
+  border-radius: 2px;
+}
+
+.progress-foot {
+  color: #aaa99f;
+  font-size: 13px;
+}
+
+.progress-foot span:last-child {
+  color: #e7bd76;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.bid-panel {
+  gap: 34px;
+}
+
+.your-bid {
+  color: #91cba5;
+  font-size: 40px;
+}
+
+.bid-panel label {
+  color: #e6e3dc;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.bid-panel label span {
+  color: #999990;
+}
+
+.bid-input-row {
+  gap: 8px;
+}
+
+.amount-input {
+  min-height: 54px;
+  background: #141512;
+  border: 1px solid #41423b;
+  border-radius: 3px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.amount-input:focus-within {
+  border-color: #d9ad62;
+  background: #171813;
+}
+
+.amount-input > span {
+  padding-left: 17px;
+  color: #e7bd76;
+  font-size: 19px;
+}
+
+.amount-input input {
+  padding: 13px 14px;
+  font-size: 17px;
+}
+
+.amount-input input::placeholder {
+  color: #77776f;
+}
+
+.primary-button {
+  min-width: 148px;
+  min-height: 54px;
+  padding: 0 18px;
+  color: #17140e;
+  background: #d9ad62;
+  border: 1px solid #d9ad62;
+  border-radius: 3px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #e7bd76;
+  border-color: #e7bd76;
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.primary-button span {
+  font-size: 16px;
+}
+
+.input-hint {
+  margin-top: 8px;
+  color: #96958c;
+  font-size: 12px;
+}
+
+.portal-footer {
+  border-top-color: #34352f;
+  color: #b7b5ac;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+}
+
+.public-dashboard-link {
+  color: #17140e;
+  background: #d9ad62;
+  border-color: #d9ad62;
+  box-shadow: none;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.public-dashboard-link:hover {
+  background: #e7bd76;
+  box-shadow: none;
+}
+
+.empty-state {
+  background: #1a1b18;
+  border-color: #34352f;
+}
+
+.empty-state h2 {
+  font-size: 27px;
+}
+
+.empty-state p {
+  color: #aaa99f;
+}
+
+/* Fit typical laptop viewports without making the content feel cramped. */
+@media (min-width: 901px) {
+  .portal-content {
+    padding-top: 24px;
+  }
+
+  .page-intro {
+    margin-bottom: 18px;
+  }
+
+  .startup-card {
+    padding: 22px 28px;
+  }
+
+  .startup-topline {
+    margin-bottom: 8px;
+  }
+
+  .startup-main {
+    padding-bottom: 16px;
+  }
+
+  .progress-block {
+    padding: 16px 0 17px;
+  }
+
+  .bid-panel {
+    padding-top: 16px;
+  }
+
+  .portal-footer {
+    margin-top: 14px;
+    padding: 11px 0;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+  .portal-content {
+    padding-top: 17px;
+  }
+
+  .page-intro {
+    margin-bottom: 13px;
+  }
+
+  .page-intro h1 {
+    font-size: 48px;
+  }
+
+  .startup-card {
+    padding: 17px 24px;
+  }
+
+  .startup-main {
+    padding-bottom: 12px;
+  }
+
+  .progress-block {
+    padding: 12px 0;
+  }
+
+  .bid-panel {
+    padding-top: 12px;
+  }
+
+  .portal-footer {
+    margin-top: 8px;
+    padding: 7px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .startup-copy h2 {
+    font-size: 35px;
+  }
+
+  .your-bid {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 650px) {
+  .portal-header {
+    min-height: 78px;
+    padding-bottom: 6px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(36px, 8vw, 46px);
+  }
+
+  .startup-card {
+    background: #1a1b18;
+  }
+
+  .startup-copy h2 {
+    font-size: 30px;
+  }
+
+  .funding-total strong {
+    font-size: 34px;
+  }
+
+  .bid-input-row {
+    gap: 9px;
+  }
+
+  .amount-input {
+    min-height: 52px;
+  }
+
+  .primary-button {
+    min-height: 50px;
+  }
+
+  .progress-foot {
+    font-size: 12px;
+  }
+
+  .progress-foot span:last-child {
+    font-size: 13px;
+  }
+
+  .portal-footer {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .startup-copy h2 {
+    font-size: 27px;
+  }
+
+  .bid-panel {
+    gap: 22px;
   }
 }
