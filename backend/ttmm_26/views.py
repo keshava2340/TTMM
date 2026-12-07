@@ -98,7 +98,10 @@ def investor_fetch(request):
 def get_investor_profile(request):
     try:
         investor = Investor.objects.get(user=request.user)
-        investor_ser = serializers.InvestorProfileSerializer(investor)
+        investor_ser = serializers.InvestorProfileSerializer(
+    investor,
+    context={"request": request}
+)
     except:
         return Response({"success": False})
 
