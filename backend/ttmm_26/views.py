@@ -217,15 +217,27 @@ def startup_leaderboard(request, startup_id):
 
         fundings = Funding.objects.filter(
             startup=startup
-        ).select_related("investor").order_by("-funding", "investor__name")
+        ).select_related("investor").order_by(
+            "-funding", "investor__name"
+        )
 
-        investors = [
-            {
-                "investor_name": funding.investor.name,
-                "bid_amount": funding.funding
-            }
-            for funding in fundings
-        ]
+        investors = []
+
+        for funding in fundings:
+            investor = funding.investor
+
+            image_url = None
+
+            if investor.image:
+                image_url = request.build_absolute_uri(
+                    investor.image.url
+                )
+
+            investors.append({
+                "investor_name": investor.name,
+                "bid_amount": funding.funding,
+                "image": image_url
+            })
 
         return Response({
             "startup_name": startup.name,
@@ -234,7 +246,10 @@ def startup_leaderboard(request, startup_id):
         })
 
     except Startup.DoesNotExist:
-        return Response({"error": "Startup not found"}, status=404)
+        return Response(
+            {"error": "Startup not found"},
+            status=404
+        )
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])

@@ -1,7 +1,12 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
+import { LiveScreen } from './features/live-screen/live-screen';
 
 export const routes: Routes = [
+  {
+  path: 'screen',
+  component: LiveScreen
+},
   {
     path: '',
     redirectTo: '/public',
