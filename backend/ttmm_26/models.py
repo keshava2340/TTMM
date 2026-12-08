@@ -5,7 +5,7 @@ from django.db.models.signals import post_save, pre_save
 from django.dispatch import receiver
 from django.utils import timezone
 from django.core.validators import MinValueValidator
-
+from django.db.models.signals import pre_save, post_save
 # from channels.layers import get_channel_layer
 # from asgiref.sync import async_to_sync
 User = get_user_model()
@@ -51,11 +51,29 @@ day_choices = (
 
 
 class Startup(models.Model):
+
+    STATUS_CHOICES = (
+        ("REGISTERED", "Registered"),
+        ("ON_STAGE", "On Stage"),
+        ("COMPLETED", "Completed"),
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="REGISTERED"
+    )
+
     name = models.CharField(max_length=300)
     day = models.IntegerField(choices=day_choices)
     image = models.FileField(upload_to=upload_image, blank=True)
     ppt = models.FileField(upload_to=upload_ppt, blank=True)
     bid_overview = models.TextField(blank=True, max_length=512)
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="REGISTERED"
+    )
 
     @property
     def total_bid(self):
@@ -114,13 +132,31 @@ class PortalControl(models.Model):
 
     __str__ = lambda self: self.control_name
 
-
 @receiver(pre_save, sender=PortalControl, dispatch_uid="portal_control_pre_save_26")
 def pre_save_portal_control(sender, instance, **kwargs):
     if instance.control_name == "ttmm":
         if instance.current_scene != 1:
             instance.allow_bids = True
+@receiver(post_save, sender=PortalControl, dispatch_uid="portal_control_update_startup_status_26")
+def update_startup_status(sender, instance, **kwargs):
+    if instance.control_name != "ttmm":
+        return
 
+    if instance.current_scene == 1 and instance.current_startup_id:
+        Startup.objects.filter(
+            status="ON_STAGE"
+        ).exclude(
+            pk=instance.current_startup_id
+        ).update(status="COMPLETED")
+
+        Startup.objects.filter(
+            pk=instance.current_startup_id
+        ).update(status="ON_STAGE")
+
+    else:
+        Startup.objects.filter(
+            status="ON_STAGE"
+        ).update(status="COMPLETED")
 
 @receiver(post_save, sender=PortalControl, dispatch_uid="portal_control_changed_26")
 def portal_control_changed(sender, instance, created, **kwargs):
