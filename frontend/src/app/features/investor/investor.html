@@ -10,9 +10,6 @@
       />
     </a>
 
-    <div class="header-center">
-      THE ENTREPRENEURSHIP CELL
-    </div>
 
     <div class="header-right">
       <div class="investor-profile">
@@ -119,8 +116,8 @@
         <!-- BID FORM -->
         <form (ngSubmit)="onSubmitBid()">
           <label for="bidAmount">
-            Bid Amount <span>(₹ Lakhs)</span>
-          </label>
+  Bid Amount <span class="unit-label">(₹ Lakhs)</span>
+</label>
 
           <div class="bid-input-row">
             <div class="amount-input">
@@ -129,8 +126,9 @@
               <input
                 id="bidAmount"
                 type="number"
+                autofocus
                 min="1"
-                step="1"
+                step="5"
                 [(ngModel)]="bidAmount"
                 name="bidAmount"
                 placeholder="e.g. 10"
@@ -148,7 +146,6 @@
               "
             >
               {{ isSubmitting ? 'Submitting...' : 'Update Bid' }}
-              <span>↗</span>
             </button>
           </div>
 
@@ -171,12 +168,10 @@
 
     <!-- FOOTER -->
     <footer class="portal-footer">
-      <span>THE ENTREPRENEURSHIP CELL · IIT BOMBAY</span>
 
-      <a routerLink="/public" class="public-dashboard-link">
-        <span>VIEW PUBLIC DASHBOARD</span>
-        <span class="dashboard-arrow">↗</span>
-      </a>
+<a routerLink="/public" class="public-dashboard-link">
+  <span>VIEW PUBLIC DASHBOARD</span>
+</a>
     </footer>
 
   </section>

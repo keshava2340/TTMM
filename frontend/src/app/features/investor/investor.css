@@ -186,11 +186,9 @@
 ========================================= */
 
 .portal-content {
-  max-width: 1140px;
+  max-width: 1240px;
   margin: 0 auto;
-
-  /* Reduced from 76px to 38px */
-  padding: 18px 0 0;
+  padding: 48px 0 0;
 }
 
 
@@ -202,9 +200,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 30px;
-  margin-bottom: 48px;
+  margin-bottom: 36px;
 }
 
 .heading-content {
@@ -292,17 +289,12 @@
 ========================================= */
 
 .startup-card {
-  padding: 22px 30px;
-
-  background: linear-gradient(
-    145deg,
-    rgba(31, 30, 27, 0.98),
-    rgba(23, 23, 21, 0.98)
-  );
-
-  border: 1px solid rgba(228, 173, 85, 0.22);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
+  padding: 36px 40px;
+  background: #1a1b18;
+  border: 1px solid #34352f;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18);
 }
+
 
 .startup-topline {
   display: flex;
@@ -518,9 +510,9 @@
   font-weight: 700;
 }
 
-.bid-panel label span {
-  color: #918b80;
-  font-weight: 400;
+.bid-panel label .unit-label {
+  color: #d9ad62;
+  font-weight: 600;
 }
 
 .bid-input-row {
@@ -681,24 +673,13 @@
 ========================================= */
 
 .portal-footer {
-  min-height: 100px;
-
+  min-height: 90px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  gap: 20px;
-  flex-wrap: wrap;
-
-  margin-top: 40px;
-  padding: 28px 0;
-
-  border-top: 1px solid rgba(228, 173, 85, 0.28);
-
-  color: #c4b9a7;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  justify-content: flex-end;
+  margin-top: 32px;
+  padding: 24px 0;
+  border-top: 1px solid #34352f;
 }
 
 .public-dashboard-link {
@@ -1854,4 +1835,8 @@
   .bid-panel {
     gap: 22px;
   }
+}
+.unit-label {
+  color: #d9ad62;
+  font-weight: 600;
 }

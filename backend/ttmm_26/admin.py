@@ -72,7 +72,11 @@ class InvestorAnalyticsAdmin(admin.ModelAdmin):
 
 
 admin.site.register(Investor, InvestorAdmin)
-admin.site.register(Startup)
+@admin.register(Startup)
+class StartupAdmin(admin.ModelAdmin):
+    list_display = ("name", "day", "status")
+    list_filter = ("day", "status")
+    search_fields = ("name",)
 admin.site.register(Funding)
 admin.site.register(PortalControl)
 admin.site.register(BidHistory, BidHistoryAdmin)
