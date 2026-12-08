@@ -64,7 +64,7 @@ import { environment } from '../../../environments/environment';
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let startup of startups; let i = index"
+             <tr *ngFor="let startup of activeStartups; let i = index" 
                   [class.current-row]="currentStartup?.id === startup.id">
                 <td class="startup-name">
                   <strong>{{ startup.name }}</strong>
@@ -94,8 +94,8 @@ import { environment } from '../../../environments/environment';
                   </span>
                 </td>
               </tr>
-
-              <tr *ngIf="startups.length === 0">
+<tr *ngIf="activeStartups.length === 0">
+              
                 <td colspan="5" class="empty-table">
                   No startup details are available yet.
                 </td>
@@ -584,10 +584,13 @@ export class PublicComponent implements OnInit, OnDestroy {
 
   historyModalOpen = false;
 
-  get historyStartups(): Startup[] {
-    // The active startup stays in the main table; this popup is for previous startups.
-    return this.startups.filter(startup => startup.id !== this.currentStartup?.id);
-  }
+get historyStartups(): Startup[] {
+  return this.startups.filter(startup => startup.status === 'COMPLETED');
+}
+
+get activeStartups(): Startup[] {
+  return this.startups.filter(startup => startup.status === 'ON_STAGE');
+}
 
   private subscription = new Subscription();
   private startupIdLoaded: number | null = null;
