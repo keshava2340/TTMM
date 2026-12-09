@@ -18,6 +18,8 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.core.exceptions import ObjectDoesNotExist
+from django.db.models import Sum
+from .models import Startup, Investor, Funding
 
 
 class CustomTokenObtainPairView(TokenObtainPairView):
@@ -215,17 +217,22 @@ def startup_leaderboard(request, startup_id):
     try:
         startup = Startup.objects.get(id=startup_id)
 
-        fundings = Funding.objects.filter(
-            startup=startup
-        ).select_related("investor").order_by(
-            "-funding", "investor__name"
-        )
+        # Fetch ALL registered investors
+        all_investors = Investor.objects.all().order_by("name")
 
         investors = []
 
-        for funding in fundings:
-            investor = funding.investor
+        for investor in all_investors:
 
+            # Find how much this investor has bid on this startup
+            funding_data = Funding.objects.filter(
+                investor=investor,
+                startup=startup
+            ).aggregate(total=Sum("funding"))
+
+            amount = funding_data["total"] or 0
+
+            # Get investor image
             image_url = None
 
             if investor.image:
@@ -235,7 +242,7 @@ def startup_leaderboard(request, startup_id):
 
             investors.append({
                 "investor_name": investor.name,
-                "bid_amount": funding.funding,
+                "bid_amount": amount,
                 "image": image_url
             })
 

@@ -1,640 +1,984 @@
+/* =====================================================
+   TTMM LIVE SCREEN
+   MIDNIGHT BLACK + CHAMPAGNE GOLD + EMERALD
+===================================================== */
+
+/* =====================================================
+   1. GLOBAL
+===================================================== */
+
 :host {
   display: block;
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
   font-family: Arial, Helvetica, sans-serif;
+  color: #fff7e8;
 }
 
 * {
   box-sizing: border-box;
 }
 
-.stage-screen {
-  --navy: #101b2d;
-  --panel: #17263b;
-  --panel-light: #1d3048;
 
-  --orange: #ff8a32;
-  --orange-dark: #ff7624;
+/* =====================================================
+   2. MAIN BACKGROUND
+===================================================== */
 
-  --green: #32d583;
-  --green-dark: #168b50;
+.live-screen {
+  position: relative;
+  isolation: isolate;
 
-  --white: #ffffff;
-  --muted: #cbd5e1;
-  --border: #536174;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
 
-  min-height: 100vh;
-  padding: 30px 4%;
+  padding: 0;
+  overflow: hidden;
+
+  background: #000000 !important;
+}
+
+
+/* =====================================================
+   3. GOLDEN GEOMETRIC NETWORK
+===================================================== */
+
+.live-screen::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='3' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='%23D6A640' stroke-width='1.8' filter='url(%23glow)'%3E%3Cpath d='M0 30 L90 110 L180 65 L250 160 L110 230 L20 190 L0 30 M90 110 L110 230 L200 290 L250 160 M0 350 L110 230 L190 390 L80 470 L0 420 M0 650 L80 470 L190 550 L220 690 L100 790 L0 740 M80 470 L190 390 L290 500 L190 550 M0 900 L100 790 L220 690 L320 820 L260 900 M1600 20 L1500 100 L1400 55 L1320 160 L1450 230 L1580 180 L1600 20 M1500 100 L1450 230 L1360 310 L1320 160 M1600 350 L1450 230 L1380 390 L1500 470 L1600 420 M1600 650 L1500 470 L1380 550 L1360 690 L1490 790 L1600 740 M1500 470 L1380 390 L1280 500 L1380 550 M1600 900 L1490 790 L1360 690 L1260 820 L1340 900'/%3E%3C/g%3E%3Cg fill='%23FFE6A3' filter='url(%23glow)'%3E%3Ccircle cx='90' cy='110' r='4'/%3E%3Ccircle cx='180' cy='65' r='3'/%3E%3Ccircle cx='250' cy='160' r='4'/%3E%3Ccircle cx='110' cy='230' r='4'/%3E%3Ccircle cx='200' cy='290' r='3'/%3E%3Ccircle cx='190' cy='390' r='4'/%3E%3Ccircle cx='80' cy='470' r='4'/%3E%3Ccircle cx='190' cy='550' r='3'/%3E%3Ccircle cx='220' cy='690' r='4'/%3E%3Ccircle cx='100' cy='790' r='4'/%3E%3Ccircle cx='1500' cy='100' r='4'/%3E%3Ccircle cx='1400' cy='55' r='3'/%3E%3Ccircle cx='1320' cy='160' r='4'/%3E%3Ccircle cx='1450' cy='230' r='4'/%3E%3Ccircle cx='1360' cy='310' r='3'/%3E%3Ccircle cx='1380' cy='390' r='4'/%3E%3Ccircle cx='1500' cy='470' r='4'/%3E%3Ccircle cx='1380' cy='550' r='3'/%3E%3Ccircle cx='1360' cy='690' r='4'/%3E%3Ccircle cx='1490' cy='790' r='4'/%3E%3C/g%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+
+  filter:
+    drop-shadow(0 0 5px rgba(255, 195, 55, 0.8))
+    drop-shadow(0 0 14px rgba(255, 175, 25, 0.4));
+
+  animation: networkGlow 5s ease-in-out infinite alternate;
+}
+
+
+/* =====================================================
+   4. GOLDEN SPARKLES
+===================================================== */
+
+.live-screen::after {
+  content: "";
+
+  position: absolute;
+  inset: -100px;
+
+  z-index: 1;
+  pointer-events: none;
+
+background-image:
+  radial-gradient(circle, #fff7d6 1.5px, transparent 0px),
+  radial-gradient(circle, #ffd76a 2px, transparent 0px);
+
+background-size:
+  167px 178px,
+  245px 233px;
+
+background-position:
+  10px 20px,
+  70px 100px;
+
+  opacity: 0.55;
+
+  animation: sparkleMovement 9s linear infinite;
+}
+
+
+/* =====================================================
+   5. CONTENT LAYER
+===================================================== */
+
+.screen-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1700px;
+  height: 100%;
+
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+
+/* =====================================================
+   6. STARTUP IDENTITY
+===================================================== */
+
+.startup-section {
+  position: absolute;
+
+  top: 7%;
+  left: 5%;
+  right: 5%;
 
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
 
-  background:
-    radial-gradient(
-      ellipse at 85% 5%,
-      rgba(255, 138, 50, 0.12),
-      transparent 38%
-    ),
-    var(--navy);
+  justify-content: center;
+  align-items: center;
 
-  color: var(--white);
+  gap: 28px;
+
+  margin: 0;
+  padding: 0;
+
+  text-align: left;
 }
 
+.startup-logo {
+  width: 100px;
+  height: 100px;
 
-/* MAIN PANEL */
+  flex-shrink: 0;
 
-.main-panel {
-  position: relative;
-  width: 100%;
+  overflow: hidden;
 
-  padding: 45px 34px 28px;
-
-  background: var(--panel);
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-}
-
-
-/* DAY BADGE */
-
-.day-badge {
-  position: absolute;
-  top: 20px;
-  right: 25px;
-
-  padding: 11px 21px;
-
-  border-radius: 6px;
-
-  background: rgba(255, 138, 50, 0.14);
-  border: 1px solid var(--orange);
-
-  color: var(--orange);
-
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-
-/* STARTUP IDENTITY */
-
-.startup-identity {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  gap: 28px;
+  background: #111111;
 
-  text-align: left;
-  margin: 10px auto 0;
-}
+  border: 1px solid #a98543;
+  border-radius: 19px;
 
-.startup-logo {
-  width: 125px;
-  height: 125px;
-
-  flex-shrink: 0;
-
-  display: grid;
-  place-items: center;
-
-  overflow: hidden;
-
-  border-radius: 12px;
-
-  background: linear-gradient(
-    135deg,
-    #ff9b48,
-    #e76b20
-  );
-
-  color: white;
-
-  font-size: 62px;
-  font-weight: 800;
+  box-shadow: 0 0 12px rgba(214, 166, 64, 0.12);
 }
 
 .startup-logo img {
+  display: block;
+
   width: 100%;
   height: 100%;
 
   object-fit: contain;
-
-  background: white;
 }
 
-.eyebrow {
-  color: var(--orange);
-
-  font-size: 16px;
+.placeholder-logo {
+  color: #f2d18a;
+  font-size: 46px;
   font-weight: 800;
-
-  letter-spacing: 2px;
 }
 
-.startup-details h1 {
-  margin: 12px 0 0;
+.startup-name {
+  margin: 0;
 
-  color: var(--white);
+  color: #f2d18a;
 
-  font-size: clamp(42px, 5vw, 76px);
-  line-height: 1;
-
+  font-size: clamp(55px, 5.5vw, 85px);
   font-weight: 800;
+
   letter-spacing: -2px;
+  line-height: 1.1;
+
+  text-shadow: 0 0 18px rgba(255, 195, 55, 0.18);
 }
 
 
-/* FUNDING SECTION */
+/* =====================================================
+   7. FUNDING SECTION
+===================================================== */
 
 .funding-section {
-  margin-top: 35px;
-  padding-top: 27px;
+  position: absolute;
 
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  top: 26%;
+  left: 5%;
+  right: 5%;
+
+  width: 90%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
 
   text-align: center;
 }
 
 .funding-label {
-  display: block;
+  margin: 0 0 8px;
 
-  color: var(--white);
+  color: #c9bea6;
 
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 800;
 
-  letter-spacing: 2.5px;
-  text-align: center;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 
-/* FUNDING AMOUNT */
+/* =====================================================
+   8. FUNDING AMOUNT
+===================================================== */
 
 .funding-amount {
-  margin-top: 12px;
+  display: flex;
 
-  color: var(--orange);
+  justify-content: center;
+  align-items: baseline;
 
-  font-size: clamp(75px, 8vw, 115px);
-  font-weight: 900;
+  gap: 10px;
 
-  letter-spacing: -4px;
+  margin: 0;
+
+  color: #fff7e8;
+
+  font-size: clamp(85px, 9vw, 135px);
+  font-weight: 850;
+
+  letter-spacing: -6px;
   line-height: 1.1;
-
-  text-align: center;
 }
 
-.funding-amount small {
-  font-size: 0.4em;
-  letter-spacing: 0;
+.currency-symbol {
+  color: #e7b84f;
+  text-shadow: 0 0 14px rgba(231, 184, 79, 0.25);
+}
+
+.amount-unit {
+  color: #d8c18e;
+
+  font-size: 0.45em;
+  font-weight: 750;
+
+  letter-spacing: -1px;
 }
 
 
-/* PROGRESS BAR */
+/* =====================================================
+   9. FUNDING PROGRESS BAR
+===================================================== */
+
+.funding-progress {
+  position: relative;
+
+  width: 100%;
+
+  margin-top: 55px;
+
+  z-index: 5;
+}
 
 .progress-track {
+  position: relative;
+
   width: 100%;
-  height: 22px;
+  height: 19px;
 
-  margin-top: 22px;
+  background: #292d33;
 
-  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
 
-  border-radius: 20px;
+  overflow: visible;
 
-  background: #344257;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
 }
 
 .progress-fill {
   height: 100%;
+  max-width: 100%;
 
-  border-radius: 20px;
+  border-radius: 30px;
 
   background: linear-gradient(
     90deg,
-    #ffad62,
-    #ff7624
+    #19b879,
+    #62e6a5
   );
 
-  transition:
-    width 0.7s ease,
-    background 0.5s ease;
-}
+  box-shadow:
+    0 0 8px rgba(98, 230, 165, 0.65),
+    0 0 18px rgba(25, 184, 121, 0.3);
 
-/* Green after ₹35L */
-
-.progress-fill.target-reached {
-  background: linear-gradient(
-    90deg,
-    #55e69a,
-    #168b50
-  );
+  transition: width 0.8s ease;
 }
 
 
-/* PROGRESS INFORMATION */
+/* =====================================================
+   10. 35L MILESTONE
+===================================================== */
+
+.milestone-marker {
+  position: absolute;
+
+  left: 50%;
+  top: -39px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  z-index: 6;
+
+  pointer-events: none;
+}
+
+.milestone-label {
+  color: #fff0c2;
+
+  font-size: 19px;
+  font-weight: 900;
+
+  letter-spacing: 0.5px;
+
+  background: #a77c35;
+  padding: 2px 5px;
+}
+
+.milestone-line {
+  width: 3px;
+  height: 39px;
+
+  margin-top: 5px;
+
+  background: #e5bd68;
+
+  border-radius: 4px;
+}
+
+
+/* =====================================================
+   11. ACHIEVEMENT PERCENTAGE
+===================================================== */
 
 .progress-information {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
 
-  margin-top: 13px;
+  margin-top: 17px;
 
-  color: var(--muted);
+  color: #d8c18e;
 
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
 
-  letter-spacing: 1px;
-  text-align: left;
+  letter-spacing: 1.5px;
 }
 
 
-/* INVESTOR AREA */
+/* =====================================================
+   12. INVESTORS SECTION
+===================================================== */
 
-.investor-area {
-  margin-top: 27px;
-  padding-top: 23px;
+.investors-section {
+  position: absolute;
 
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
 
-.investor-grid {
-  display: grid;
+  width: 88%;
+  max-width: 1500px;
 
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 15px;
-}
-
-
-/* INVESTOR CARD */
-
-.investor-card {
-  min-width: 0;
-  min-height: 90px;
-
-  display: flex;
-  align-items: center;
-
-  gap: 13px;
-
-  padding: 15px 18px;
-
-  border: 2px solid var(--border);
-  border-radius: 10px;
-
-  background: var(--panel-light);
-
-  transition:
-    border-color 0.3s ease,
-    background 0.3s ease;
-}
-
-
-/* Green border when investor has invested */
-
-.investor-card.has-invested {
-  border-color: var(--green);
-
-  background: rgba(50, 213, 131, 0.09);
-}
-
-
-/* INVESTOR AVATAR */
-
-.investor-avatar {
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 50%;
-  background: #fff0e4;
-  color: var(--orange-dark);
-
-  font-size: 22px;
-  font-weight: 800;
-
-  object-fit: cover;
-  border: 2px solid #e8e5e2;
-}
-
-/* INVESTOR NAME */
-
-.investor-information {
-  flex: 1;
-  min-width: 0;
-}
-
-.investor-information h3 {
-  margin: 0;
-
-  overflow: hidden;
-
-  color: var(--white);
-
-  font-size: 19px;
-  font-weight: 700;
-
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-
-/* INVESTOR AMOUNT */
-
-.investor-amount {
-  flex-shrink: 0;
-
-  color: var(--orange);
-
-  font-size: 23px;
-  font-weight: 900;
-}
-
-
-/* EMPTY INVESTOR STATE */
-
-.empty-investors {
-  padding: 30px 0;
-
-  color: var(--muted);
-
-  text-align: center;
-  font-size: 18px;
-}
-
-
-/* WAITING SCREEN */
-
-.waiting-screen {
-  flex: 1;
-  min-height: 550px;
+  margin: 0 auto;
 
   display: flex;
   flex-direction: column;
 
+  align-items: stretch;
   justify-content: center;
-  align-items: center;
+}
 
+
+/* =====================================================
+   13. INVESTORS HEADING
+===================================================== */
+
+.investors-heading {
   text-align: center;
+  margin-bottom: 22px;
 }
 
-.waiting-symbol {
-  width: 110px;
-  height: 110px;
+.investors-heading h2 {
+  margin: 0;
 
-  display: grid;
-  place-items: center;
+  color: #f2d18a;
 
-  margin-bottom: 30px;
-
-  border-radius: 50%;
-
-  background: var(--orange);
-
-  color: white;
-
-  font-size: 65px;
-  font-weight: 900;
-}
-
-.waiting-screen h1 {
-  margin: 18px 0 10px;
-
-  color: white;
-
-  font-size: clamp(32px, 5vw, 65px);
-  font-weight: 800;
-}
-
-.waiting-screen p {
-  color: var(--muted);
-  font-size: 19px;
-}
-
-
-/* FOOTER */
-
-.stage-footer {
-  margin-top: auto;
-  padding: 20px 0 0;
-
-  text-align: center;
-
-  color: #8291a5;
-
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 26px;
+  font-weight: 850;
 
   letter-spacing: 2px;
 }
 
+.investors-heading::after {
+  content: "";
 
-/* TABLET */
+  display: block;
 
-@media (max-width: 900px) {
+  width: 55px;
+  height: 3px;
 
-  .investor-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  margin: 10px auto 0;
 
+  background: #d6a640;
+
+  border-radius: 5px;
+
+  box-shadow: 0 0 10px rgba(214, 166, 64, 0.4);
 }
 
 
-/* MOBILE */
+/* =====================================================
+   14. INVESTOR MATRIX
+===================================================== */
 
-@media (max-width: 600px) {
+.investors-grid {
+  display: grid;
 
-  .stage-screen {
-    padding: 15px 3%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 13px 16px;
+
+  width: 100%;
+
+  max-height: 190px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 5px 8px;
+}
+
+.investors-grid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.investors-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+}
+
+.investors-grid::-webkit-scrollbar-thumb {
+  background: #806638;
+  border-radius: 10px;
+}
+
+
+/* =====================================================
+   15. INVESTOR CARDS
+===================================================== */
+
+.investor-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+
+  padding: 11px 16px;
+
+  background: #17191d;
+
+  border: 1px solid #34383d;
+  border-radius: 12px;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.investor-card.has-invested {
+  background: #211d13;
+
+  border: 1.5px solid #d6a640;
+
+  box-shadow:
+    0 0 9px rgba(229, 172, 56, 0.22),
+    inset 0 0 12px rgba(255, 190, 35, 0.06);
+}
+
+
+/* =====================================================
+   16. INVESTOR IMAGES
+===================================================== */
+
+.investor-avatar {
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  background: #292929;
+
+  border: 1px solid #55504a;
+  border-radius: 50%;
+}
+
+.investor-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  color: #fff0c2;
+
+  font-size: 19px;
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   17. INVESTOR NAMES
+===================================================== */
+
+.investor-name {
+  min-width: 0;
+
+  color: #e8e2d6;
+
+  font-size: 15px;
+  font-weight: 750;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   18. EMPTY INVESTOR STATE
+===================================================== */
+
+.empty-investors {
+  text-align: center;
+
+  color: #c9bea6;
+
+  font-size: 16px;
+}
+
+
+/* =====================================================
+   19. WAITING SCREEN
+===================================================== */
+
+.waiting-screen {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  background: #000000;
+
+  color: #f2d18a;
+
+  text-align: center;
+
+  font-size: 25px;
+  font-weight: 700;
+}
+
+
+/* =====================================================
+   20. BEFORE ₹35L: EMERALD PROGRESS BAR
+===================================================== */
+
+.live-screen:not(.target-reached) .progress-track {
+  background: #292d33;
+}
+
+.live-screen:not(.target-reached) .progress-fill {
+  background: linear-gradient(
+    90deg,
+    #19b879,
+    #62e6a5
+  );
+
+  box-shadow:
+    0 0 8px rgba(98, 230, 165, 0.65),
+    0 0 18px rgba(25, 184, 121, 0.3);
+}
+
+
+/* =====================================================
+   21. AFTER ₹35L: GOLD PROGRESS BAR
+===================================================== */
+
+.live-screen.target-reached .progress-track {
+  background: #49391f;
+}
+
+.live-screen.target-reached .progress-fill {
+  background: linear-gradient(
+    90deg,
+    #e5ac38,
+    #ffe08a
+  ) !important;
+
+  box-shadow:
+    0 0 12px rgba(255, 215, 106, 0.75),
+    0 0 24px rgba(229, 172, 56, 0.45);
+}
+
+.live-screen .progress-track,
+.live-screen .progress-fill {
+  transition:
+    width 0.8s ease,
+    background 0s !important;
+}
+
+
+/* =====================================================
+   22. AFTER ₹35L: GOLDEN INVESTOR HIGHLIGHTS
+===================================================== */
+
+.live-screen.target-reached .investor-card.has-invested {
+  background: #302411;
+
+  border-color: #ffe08a;
+
+  box-shadow:
+    0 0 14px rgba(255, 215, 106, 0.3),
+    inset 0 0 14px rgba(255, 190, 35, 0.08);
+}
+
+
+/* =====================================================
+   23. NETWORK ANIMATION
+===================================================== */
+
+@keyframes networkGlow {
+  0% {
+    opacity: 0.65;
+    filter: brightness(0.9);
   }
 
-  .main-panel {
-    padding: 65px 16px 22px;
+  100% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+}
+
+
+/* =====================================================
+   24. SPARKLE ANIMATION
+===================================================== */
+
+@keyframes sparkleMovement {
+  0% {
+    transform: translate(0, 30px);
+    opacity: 0.25;
   }
 
-  .day-badge {
-    top: 15px;
-    right: 15px;
+  50% {
+    opacity: 0.7;
   }
 
-  .startup-identity {
-    gap: 14px;
+  100% {
+    transform: translate(-35px, -50px);
+    opacity: 0.45;
+  }
+}
+
+
+/* =====================================================
+   25. MEDIUM SCREENS
+===================================================== */
+
+@media (max-width: 1100px) {
+
+  .investors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .startup-logo {
+    width: 85px;
+    height: 85px;
+  }
+
+  .funding-amount {
+    font-size: 95px;
+  }
+}
+
+
+/* =====================================================
+   26. TABLETS
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .startup-section {
+    top: 6%;
+    gap: 16px;
+  }
+
+  .startup-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 13px;
+  }
+
+  .placeholder-logo {
+    font-size: 32px;
+  }
+
+  .startup-name {
+    font-size: 38px;
+  }
+
+  .funding-section {
+    top: 25%;
+  }
+
+  .funding-label {
+    font-size: 12px;
+  }
+
+  .funding-amount {
+    font-size: 76px;
+  }
+
+  .funding-progress {
+    margin-top: 42px;
+  }
+
+  .investors-section {
+    left: 4%;
+    right: 4%;
+    width: 92%;
+    bottom: 3%;
+  }
+
+  .investors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    max-height: 175px;
+  }
+
+  .investor-card {
+    min-height: 60px;
+    padding: 8px 10px;
+    gap: 9px;
+  }
+
+  .investor-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .investor-name {
+    font-size: 12px;
+  }
+}
+
+
+/* =====================================================
+   27. SHORT SCREENS
+===================================================== */
+
+@media (max-height: 700px) {
+
+  .startup-section {
+    top: 4%;
   }
 
   .startup-logo {
     width: 75px;
     height: 75px;
-
-    font-size: 38px;
   }
 
-  .startup-details h1 {
-    font-size: 32px;
-  }
-
-  .funding-label {
-    font-size: 14px;
+  .funding-section {
+    top: 24%;
   }
 
   .funding-amount {
-    font-size: 55px;
+    font-size: 85px;
   }
 
-  .progress-track {
-    height: 14px;
+  .funding-progress {
+    margin-top: 35px;
   }
 
-  .progress-information {
-    font-size: 10px;
+  .investors-section {
+    bottom: 2%;
   }
 
-  .investor-grid {
-    grid-template-columns: 1fr;
+  .investors-heading {
+    margin-bottom: 12px;
+  }
+
+  .investors-heading h2 {
+    font-size: 21px;
+  }
+
+  .investors-grid {
+    max-height: 145px;
   }
 
   .investor-card {
-    min-height: 75px;
+    min-height: 58px;
   }
 
-  .investor-information h3 {
-    font-size: 16px;
+  .investor-avatar {
+    width: 36px;
+    height: 36px;
   }
-
-  .investor-amount {
-    font-size: 19px;
-  }
-
 }
-/* =================================
-   LARGE SCREEN VERTICAL POSITIONING
-================================= */
 
-/* Make the main panel fill the screen */
-.main-panel {
-  min-height: calc(100vh - 60px);
+
+/* =====================================================
+   28. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .live-screen::before,
+  .live-screen::after {
+    animation: none;
+  }
+}
+
+
+/* =====================================================
+   29. EXISTING POSITION ADJUSTMENTS
+===================================================== */
+
+.screen-content .investors-section {
+  transform: translateY(-160px) !important;
+}
+
+.screen-content .funding-section {
+  transform: translateY(-30px) !important;
+}
+
+.screen-content .funding-section .funding-progress {
+  transform: translateY(-45px) !important;
+}
+
+
+/* =====================================================
+   30. STRONG GOLDEN MILESTONE FLASH
+===================================================== */
+
+.progress-track.milestone-flash {
   position: relative;
-  padding-bottom: 150px;
+  z-index: 10;
+
+  animation: milestoneGoldenFlash 1.6s ease-out !important;
 }
 
-/* Slightly reduce startup name size */
-.startup-details h1 {
-  font-size: clamp(38px, 4vw, 60px);
+.progress-track.milestone-flash .progress-fill {
+  animation: progressGoldenFlash 1.6s ease-out !important;
 }
 
-/* Keep startup identity towards the top */
-.startup-identity {
-  margin-top: 5px;
+
+/* Full golden glow around the progress bar */
+
+@keyframes milestoneGoldenFlash {
+
+  0% {
+    box-shadow:
+      0 0 0 transparent;
+  }
+
+  12% {
+    box-shadow:
+      0 0 25px 10px #ffd76a,
+      0 0 65px 25px rgba(255, 190, 35, 0.9),
+      0 0 110px 35px rgba(255, 170, 20, 0.5);
+  }
+
+  35% {
+    box-shadow:
+      0 0 35px 12px #fff0a0,
+      0 0 85px 30px rgba(255, 190, 35, 0.8),
+      0 0 130px 45px rgba(255, 170, 20, 0.4);
+  }
+
+  65% {
+    box-shadow:
+      0 0 22px 7px rgba(255, 215, 106, 0.8),
+      0 0 55px 20px rgba(255, 190, 35, 0.5);
+  }
+
+  100% {
+    box-shadow:
+      0 0 12px rgba(255, 190, 35, 0.3);
+  }
+
 }
 
-/* Funding section */
-.funding-section {
-  margin-top: 25px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
 
-/* Funding amount */
-.funding-amount {
-  font-size: clamp(65px, 6vw, 90px);
-  margin-top: 8px;
-}
+/* Bright golden pulse inside the bar */
 
-/* Put progress bar at exact vertical centre */
+@keyframes progressGoldenFlash {
+
+  0% {
+    filter: brightness(1);
+  }
+
+  12% {
+    filter: brightness(3.5);
+  }
+
+  35% {
+    filter: brightness(2.5);
+  }
+
+  65% {
+    filter: brightness(1.7);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+
+}
+/* Separate progress bar from background geometry */
 .progress-track {
-  position: absolute;
+  position: relative;
+  z-index: 5;
 
-  top: 50%;
-  left: 34px;
-  right: 34px;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
 
-  width: auto;
-  height: 24px;
-
-  margin: 0;
-
-  transform: translateY(-50%);
-}
-
-/* Put percentage and remaining amount below the bar */
-.progress-information {
-  position: absolute;
-
-  top: calc(50% + 22px);
-  left: 34px;
-  right: 34px;
-
-  margin-top: 0;
-}
-
-/* Investor cards towards the bottom */
-.investor-area {
-  position: absolute;
-
-  left: 34px;
-  right: 34px;
-  bottom: 25px;
-
-  margin-top: 0;
-  padding-top: 18px;
-}
-
-/* Responsive adjustment */
-@media (max-width: 600px) {
-  .main-panel {
-    min-height: calc(100vh - 30px);
-    padding-bottom: 180px;
-  }
-
-  .progress-track {
-    left: 16px;
-    right: 16px;
-  }
-
-  .progress-information {
-    left: 16px;
-    right: 16px;
-  }
-
-  .investor-area {
-    left: 16px;
-    right: 16px;
-  }
-}
-/* Move investor cards directly below the progress bar */
-
-.investor-area {
-  position: absolute;
-
-  top: calc(50% + 75px);
-  bottom: auto;
-
-  left: 34px;
-  right: 34px;
-
-  margin: 0;
-  padding-top: 18px;
-}
-
-/* Keep investor cards compact */
-.investor-card {
-  min-height: 85px;
-}
-
-/* Responsive spacing */
-@media (max-width: 600px) {
-  .investor-area {
-    left: 16px;
-    right: 16px;
-    top: calc(50% + 65px);
-  }
+  box-shadow:
+    0 0 0 22px rgba(0, 0, 0, 0.78),
+    0 0 38px 32px rgba(0, 0, 0, 0.55);
 }

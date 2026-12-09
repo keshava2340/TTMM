@@ -1,129 +1,119 @@
-<main class="stage-screen">
+<div class="live-screen" [class.target-reached]="totalFunding >= 35">
 
-  <ng-container *ngIf="startup as activeStartup; else waitingScreen">
+  <!-- WAITING SCREEN -->
+  <div class="waiting-screen" *ngIf="!startup">
+    <h1>Waiting for the next startup...</h1>
+  </div>
 
-    <section class="main-panel">
+  <!-- MAIN LIVE SCREEN -->
+  <div class="screen-content" *ngIf="startup">
 
-      <!-- DAY BADGE -->
-      <div class="day-badge">
-        DAY {{ activeStartup.day }}
+    <!-- STARTUP LOGO AND NAME -->
+    <section class="startup-section">
+
+      <div class="startup-logo" *ngIf="startup.image">
+        <img
+          [src]="getStartupImageUrl(startup.image)"
+          [alt]="startup.name">
       </div>
 
-      <!-- CENTRED STARTUP IDENTITY -->
-      <div class="startup-identity">
+      <div
+        class="startup-logo placeholder-logo"
+        *ngIf="!startup.image">
+        {{ startup.name.charAt(0) }}
+      </div>
 
-        <div class="startup-logo">
-          <img
-            *ngIf="activeStartup.image"
-            [src]="getStartupImageUrl(activeStartup.image)"
-            [alt]="activeStartup.name"
-          />
+      <h1 class="startup-name">
+        {{ startup.name }}
+      </h1>
 
-          <span *ngIf="!activeStartup.image">
-            {{ activeStartup.name.charAt(0) }}
+    </section>
+
+    <!-- FUNDING SECTION -->
+    <section class="funding-section">
+
+      <p class="funding-label">
+        CURRENT BID AMOUNT
+      </p>
+
+      <!-- TOTAL FUNDING -->
+      <div class="funding-amount">
+        <span class="currency-symbol">₹</span>
+        <span>{{ totalFunding }}</span>
+        <span class="amount-unit">L</span>
+      </div>
+
+      <!-- FUNDING PROGRESS BAR -->
+      <div class="funding-progress">
+
+        <div
+          class="progress-track"
+          [class.milestone-flash]="milestoneFlash">
+
+          <!-- FUNDING FILL -->
+          <div
+            class="progress-fill"
+            [style.width.%]="progress">
+          </div>
+
+          <!-- 35L MILESTONE -->
+          <div class="milestone-marker">
+            <span class="milestone-label">35L</span>
+            <span class="milestone-line"></span>
+          </div>
+
+        </div>
+
+        <!-- ACHIEVEMENT PERCENTAGE -->
+        <div class="progress-information">
+          <span>
+            {{ progress | number:'1.0-0' }}% ACHIEVED
           </span>
         </div>
 
-        <div class="startup-details">
-          <h1>{{ activeStartup.name }}</h1>
-        </div>
-
       </div>
 
+    </section>
 
-      <!-- FUNDING -->
-      <div class="funding-section">
+    <!-- INVESTORS SECTION -->
+    <section class="investors-section">
 
-        <span class="eyebrow funding-label">
-          CURRENT BID AMOUNT
-        </span>
-
-        <div class="funding-amount">
-          <span>₹</span>
-          {{ totalFunding | number:'1.0-0' }}
-          <small>L</small>
-        </div>
-
-        <div class="progress-track">
-          <div
-            class="progress-fill"
-            [class.target-reached]="targetReached"
-            [style.width.%]="progress">
-          </div>
-        </div>
-
-        <div class="progress-information">
-          <span>{{ progress | number:'1.0-0' }}% ACHIEVED</span>
-          <span>₹{{ remainingFunding }}L REMAINING</span>
-        </div>
-
+      <div class="investors-heading">
+        <h2>INVESTORS</h2>
       </div>
 
-
-      <!-- INVESTOR CARDS -->
-      <div class="investor-area">
+      <div class="investors-grid" *ngIf="investors.length > 0">
 
         <div
-          class="investor-grid"
-          *ngIf="investors.length > 0; else noInvestments">
+          class="investor-card"
+          [class.has-invested]="investor.amount > 0"
+          *ngFor="let investor of investors">
+
+          <div class="investor-avatar" *ngIf="investor.image">
+            <img
+              [src]="getStartupImageUrl(investor.image)"
+              [alt]="investor.name">
+          </div>
 
           <div
-            class="investor-card"
-            *ngFor="let investor of investors"
-            [class.has-invested]="investor.amount > 0">
-
-            <img
-  *ngIf="investor.image; else investorInitial"
-  class="investor-avatar"
-  [src]="investor.image"
-  [alt]="investor.name"
-/>
-
-<ng-template #investorInitial>
-  <div class="investor-avatar">
-    {{ investor.name.charAt(0).toUpperCase() }}
-  </div>
-</ng-template>
-
-<div class="investor-information">
-  <h3>{{ investor.name }}</h3>
-  <small style="color: yellow; font-size: 12px;">
-    {{ investor.image }}
-  </small>
-</div>
-
-
-
+            class="investor-avatar avatar-placeholder"
+            *ngIf="!investor.image">
+            {{ investor.name.charAt(0) }}
           </div>
+
+          <span class="investor-name">
+            {{ investor.name }}
+          </span>
 
         </div>
 
-        <ng-template #noInvestments>
-          <div class="empty-investors">
-            Waiting for the first investment...
-          </div>
-        </ng-template>
+      </div>
 
+      <div class="empty-investors" *ngIf="investors.length === 0">
+        <p>Waiting for investors...</p>
       </div>
 
     </section>
 
-  </ng-container>
-
-
-  <!-- WAITING SCREEN -->
-  <ng-template #waitingScreen>
-
-    <section class="waiting-screen">
-      <div class="waiting-symbol">E</div>
-
-      <span class="eyebrow">THE NEXT PITCH IS COMING UP</span>
-
-      <h1>Waiting for the next startup</h1>
-
-      <p>The next startup will appear here automatically.</p>
-    </section>
-
-  </ng-template>
-
-</main>
+  </div>
+</div>

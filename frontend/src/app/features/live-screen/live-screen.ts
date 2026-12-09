@@ -27,7 +27,13 @@ export class LiveScreen implements OnInit, OnDestroy {
   totalFunding = 0;
   targetFunding = 70;
 
+  milestoneFlash = false;
+
+  private milestoneFlashTimeout?: ReturnType<typeof setTimeout>;
   private pollingSubscription?: Subscription;
+
+  private currentStartupId: number | null = null;
+  private hasLoadedInitialFunding = false;
 
   constructor(private api: ApiService) {}
 
@@ -46,48 +52,96 @@ export class LiveScreen implements OnInit, OnDestroy {
     return this.totalFunding >= 35;
   }
 
+  triggerMilestoneFlash(): void {
+    this.milestoneFlash = false;
+
+    if (this.milestoneFlashTimeout) {
+      clearTimeout(this.milestoneFlashTimeout);
+    }
+
+    // Restart the animation reliably.
+    setTimeout(() => {
+      this.milestoneFlash = true;
+
+      this.milestoneFlashTimeout = setTimeout(() => {
+        this.milestoneFlash = false;
+      }, 1600);
+
+    }, 30);
+  }
+
   getStartupImageUrl(image: string): string {
     if (image.startsWith('http')) {
       return image;
     }
 
     const baseUrl = environment.apiUrl.replace(/\/ttmm26\/?$/, '/');
+
     return new URL(image, baseUrl).toString();
   }
 
   ngOnInit(): void {
+
     this.pollingSubscription = interval(3000)
       .pipe(
         startWith(0),
         switchMap(() => this.api.getPortalControl())
       )
       .subscribe({
+
         next: portal => {
+
           this.targetFunding = 70;
 
           const startupId = Number(portal.current_startup);
 
           if (!startupId) {
+
             this.startup = null;
             this.investors = [];
             this.totalFunding = 0;
+
+            this.currentStartupId = null;
+            this.hasLoadedInitialFunding = false;
+            this.milestoneFlash = false;
+
             return;
           }
 
+          // Detect a change in the currently displayed startup.
+          if (this.currentStartupId !== startupId) {
+
+            this.currentStartupId = startupId;
+
+            this.totalFunding = 0;
+            this.investors = [];
+
+            this.hasLoadedInitialFunding = false;
+            this.milestoneFlash = false;
+
+            if (this.milestoneFlashTimeout) {
+              clearTimeout(this.milestoneFlashTimeout);
+            }
+          }
+
           this.api.getStartups().subscribe({
+
             next: startups => {
+
               this.startup =
                 startups.find(s => s.id === startupId) || null;
 
               if (!this.startup) {
+
                 this.investors = [];
                 this.totalFunding = 0;
+
                 return;
               }
 
               this.api.getStartupLeaderboard(startupId).subscribe({
+
                 next: leaderboard => {
-                  console.log('LEADERBOARD:', leaderboard);
 
                   this.investors = leaderboard.investors.map(investor => ({
                     name: investor.investor_name,
@@ -95,28 +149,61 @@ export class LiveScreen implements OnInit, OnDestroy {
                     image: investor.image
                   }));
 
-                  console.log('INVESTORS:', this.investors);
+                  const newFunding = Number(leaderboard.total_bid) || 0;
 
-                  this.totalFunding = leaderboard.total_bid;
+                  // First funding response for this startup.
+                  if (!this.hasLoadedInitialFunding) {
+
+                    this.totalFunding = newFunding;
+                    this.hasLoadedInitialFunding = true;
+
+                    return;
+                  }
+
+                  const previousFunding = this.totalFunding;
+
+                  this.totalFunding = newFunding;
+
+                  // Trigger only when funding crosses ₹35L.
+                  if (previousFunding < 35 && newFunding >= 35) {
+                    this.triggerMilestoneFlash();
+                  }
+
                 },
+
                 error: error => {
                   console.error('Leaderboard loading failed:', error);
                   this.investors = [];
                 }
+
               });
+
             },
+
             error: error => {
               console.error('Startup loading failed:', error);
             }
+
           });
+
         },
+
         error: error => {
           console.error('Portal loading failed:', error);
         }
+
       });
+
   }
 
   ngOnDestroy(): void {
+
     this.pollingSubscription?.unsubscribe();
+
+    if (this.milestoneFlashTimeout) {
+      clearTimeout(this.milestoneFlashTimeout);
+    }
+
   }
+
 }

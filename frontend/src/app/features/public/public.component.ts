@@ -171,59 +171,7 @@ import { environment } from '../../../environments/environment';
         </div>
       </section>
 
-      <!-- CURRENT STARTUP LEADERBOARD -->
-      <section class="leaderboard-panel">
-        <div class="table-heading">
-          <div>
-            <p class="eyebrow">LIVE INVESTOR RANKING</p>
-            <h2>Startup Leaderboard</h2>
-            <p class="table-subtitle">
-              Current bids for the startup pitching right now.
-            </p>
-          </div>
-          <span class="startup-count" *ngIf="currentStartup">
-            {{ currentStartup.name }}
-          </span>
-        </div>
 
-        <div class="table-wrapper" *ngIf="currentStartup && leaderboard">
-          <table class="leaderboard-table">
-            <thead>
-              <tr>
-                <th>RANK</th>
-                <th>INVESTOR NAME</th>
-                <th>BID AMOUNT</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let investor of leaderboard.investors; let i = index">
-                <td class="serial-number">{{ i + 1 }}</td>
-                <td class="leaderboard-investor">{{ investor.investor_name }}</td>
-                <td class="leaderboard-amount">
-                  {{ investor.bid_amount | currency:'INR':'symbol':'1.0-0' }}
-                </td>
-              </tr>
-              <tr *ngIf="leaderboard.investors.length === 0">
-                <td colspan="3" class="empty-table">
-                  No investors have bid on this startup yet.
-                </td>
-              </tr>
-              <tr class="leaderboard-total">
-  <td colspan="3">
-    <div class="total-content">
-      <span>TOTAL BIDDING</span>
-      <strong>{{ leaderboard.total_bid | currency:'INR':'symbol':'1.0-0' }}</strong>
-    </div>
-  </td>
-</tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="leaderboard-empty" *ngIf="!currentStartup">
-          No startup is currently pitching.
-        </div>
-      </section>
 
       <footer class="public-footer">
         <span>THE ENTREPRENEURSHIP CELL · IIT BOMBAY</span>
