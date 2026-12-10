@@ -56,19 +56,11 @@
             [style.width.%]="progress">
           </div>
 
-          <!-- 35L MILESTONE -->
-          <div class="milestone-marker">
-            <span class="milestone-label">35L</span>
-            <span class="milestone-line"></span>
-          </div>
-
         </div>
 
-        <!-- ACHIEVEMENT PERCENTAGE -->
-        <div class="progress-information">
-          <span>
-            {{ progress | number:'1.0-0' }}% ACHIEVED
-          </span>
+        <!-- 35L MILESTONE LABEL -->
+        <div class="milestone-caption">
+          <span>35L</span>
         </div>
 
       </div>
@@ -89,18 +81,20 @@
           [class.has-invested]="investor.amount > 0"
           *ngFor="let investor of investors">
 
+          <!-- INVESTOR IMAGE -->
           <div class="investor-avatar" *ngIf="investor.image">
             <img
               [src]="getStartupImageUrl(investor.image)"
               [alt]="investor.name">
           </div>
-
+          <!-- INVESTOR PLACEHOLDER -->
           <div
             class="investor-avatar avatar-placeholder"
             *ngIf="!investor.image">
             {{ investor.name.charAt(0) }}
           </div>
 
+          <!-- INVESTOR NAME -->
           <span class="investor-name">
             {{ investor.name }}
           </span>
@@ -109,6 +103,7 @@
 
       </div>
 
+      <!-- NO INVESTORS -->
       <div class="empty-investors" *ngIf="investors.length === 0">
         <p>Waiting for investors...</p>
       </div>
@@ -116,4 +111,6 @@
     </section>
 
   </div>
+
 </div>
+```

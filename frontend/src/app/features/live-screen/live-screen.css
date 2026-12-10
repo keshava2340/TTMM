@@ -564,7 +564,7 @@ background-position:
 
   color: #e8e2d6;
 
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 750;
 
   line-height: 1.4;
@@ -969,11 +969,15 @@ background-position:
   }
 
 }
-/* Separate progress bar from background geometry */
-.progress-track {
+
+/* =====================================================
+   31. PROGRESS BAR SEPARATION + 35L MILESTONE
+===================================================== */
+
+/* Keep the progress bar inset from the background geometry */
+.funding-progress .progress-track {
   position: relative;
   z-index: 5;
-
   width: 90%;
   margin-left: auto;
   margin-right: auto;
@@ -981,4 +985,48 @@ background-position:
   box-shadow:
     0 0 0 22px rgba(0, 0, 0, 0.78),
     0 0 38px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Remove the old label above the bar and its vertical line */
+.milestone-marker,
+.milestone-line {
+  display: none !important;
+}
+
+/*
+  The visible bar is 90% wide.
+  This caption uses the same 90% width, so its midpoint
+  aligns exactly with the midpoint of the visible bar.
+*/
+.funding-progress .milestone-caption {
+  position: relative;
+  display: block;
+  width: 90%;
+  height: 42px;
+  margin: 9px auto 0;
+  z-index: 6;
+}
+
+/* Highlighted 35L badge at the 50% funding milestone */
+.funding-progress .milestone-caption span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+
+  display: inline-block;
+  padding: 6px 15px;
+  border: 1px solid rgba(255, 240, 194, 0.9);
+  border-radius: 5px;
+
+  background: linear-gradient(135deg, #ffe08a, #e5ac38);
+  color: #171006;
+
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  box-shadow:
+    0 0 10px rgba(255, 204, 75, 0.55),
+    0 0 22px rgba(255, 190, 35, 0.28);
 }

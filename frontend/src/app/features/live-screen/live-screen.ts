@@ -37,12 +37,9 @@ export class LiveScreen implements OnInit, OnDestroy {
 
   constructor(private api: ApiService) {}
 
-  get progress(): number {
-    return Math.min(
-      100,
-      Math.max(0, (this.totalFunding / this.targetFunding) * 100)
-    );
-  }
+get progress(): number {
+  return Math.min(100, (this.totalFunding / 35) * 100);
+}
 
   get remainingFunding(): number {
     return Math.max(0, this.targetFunding - this.totalFunding);
