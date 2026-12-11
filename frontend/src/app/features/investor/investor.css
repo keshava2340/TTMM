@@ -1916,3 +1916,719 @@
     flex: 1 1 100%;
   }
 }
+
+/* ==========================================
+   RESPONSIVE INVESTOR DASHBOARD FIX
+   E-Cell IIT Bombay | TTMM
+   ========================================== */
+
+/* Prevent horizontal overflow */
+.portal-page,
+.portal-content,
+.startup-card,
+.startup-main,
+.bid-panel,
+.bid-panel form {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portal-page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.portal-content {
+  width: 100%;
+}
+
+/* Startup information */
+.startup-main {
+  flex-wrap: wrap;
+}
+
+.startup-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.funding-total {
+  flex-shrink: 0;
+}
+
+/* Bidding section */
+.bid-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(18px, 3vw, 34px);
+  width: 100%;
+  align-items: start;
+}
+
+.bid-panel form {
+  width: 100%;
+  min-width: 0;
+}
+
+.bid-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 0.55fr);
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.amount-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.amount-input input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.amount-step {
+  flex: 0 0 36px;
+  width: 36px;
+}
+
+.primary-button {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* Header protection */
+.header-right {
+  min-width: 0;
+}
+
+.investor-greeting {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+/* ==========================================
+   TABLET AND SMALL LAPTOP
+   ========================================== */
+
+@media (max-width: 900px) {
+
+  .portal-page {
+    padding-left: clamp(16px, 3vw, 28px);
+    padding-right: clamp(16px, 3vw, 28px);
+  }
+
+  .portal-content {
+    padding-top: 24px;
+  }
+
+  .startup-card {
+    padding: clamp(18px, 3vw, 28px);
+  }
+
+  .bid-panel {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    gap: 20px;
+  }
+
+  .bid-input-row {
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 0.55fr);
+    gap: 8px;
+  }
+
+  .primary-button {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .startup-copy h2 {
+    font-size: clamp(27px, 4vw, 35px);
+  }
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 650px) {
+
+  .portal-page {
+    padding: 0 16px;
+  }
+
+  .portal-header {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .header-right {
+    gap: 10px;
+  }
+
+  .investor-greeting {
+    max-width: 100px;
+    font-size: 12px;
+  }
+
+  .portal-content {
+    padding-top: 22px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(34px, 8vw, 44px);
+  }
+
+  .startup-card {
+    padding: 20px 16px;
+  }
+
+  .startup-main {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .funding-total {
+    align-items: flex-start;
+  }
+
+  .bid-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bid-panel form {
+    width: 100%;
+  }
+
+  /* Stack amount input and button */
+  .bid-input-row {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .amount-input {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+  }
+
+  .amount-input input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .amount-step {
+    flex: 0 0 42px;
+    width: 42px;
+  }
+
+  .primary-button {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .progress-foot {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .portal-footer {
+    width: 100%;
+  }
+
+  .public-dashboard-link {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   VERY SMALL PHONES
+   ========================================== */
+
+@media (max-width: 380px) {
+
+  .portal-page {
+    padding: 0 12px;
+  }
+
+  .startup-card {
+    padding: 16px 12px;
+  }
+
+  .investor-greeting {
+    max-width: 76px;
+  }
+
+  .logout-button {
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .amount-step {
+    flex-basis: 34px;
+    width: 34px;
+  }
+
+  .amount-input > span {
+    flex-basis: 20px;
+  }
+
+  .progress-foot span:last-child {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================
+   DESKTOP REFINEMENT
+   ========================================== */
+
+@media (min-width: 901px) {
+
+  .portal-content {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .startup-card {
+    width: 100%;
+  }
+
+  .bid-panel {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+
+  .bid-input-row {
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 0.55fr);
+  }
+}
+/* Increase raised amount visibility */
+.funding-total strong {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.funding-total strong small {
+  font-size: 23px;
+}
+
+.funding-total span {
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .funding-total strong {
+    font-size: 44px;
+  }
+
+  .funding-total strong small {
+    font-size: 20px;
+  }
+}
+/* =========================================================
+   REFINEMENT PASS: typography, color, single focus ring
+   Paste at the very bottom of investor.css
+   ========================================================= */
+
+/* ---------- Color tokens ---------- */
+.portal-page {
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --surface-2: #1e1e1e;
+  --border: #2a2a2a;
+  --text: #f2f2f2;
+  --text-2: #b4b4b4;
+  --muted: #8a8a8a;
+  --accent: #e0b95f;
+  --accent-hover: #ebc874;
+
+  --gold: var(--accent);
+  --gold-bright: var(--accent);
+
+  color: var(--text);
+  background: var(--bg);              /* flat, no glow */
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+/* One typeface for everything */
+.page-intro h1,
+.startup-copy h2,
+.funding-total strong,
+.your-bid,
+.empty-state h2 {
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+/* ---------- Header ---------- */
+.portal-header { border-bottom-color: var(--border); }
+
+.investor-greeting {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.logout-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #141414;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+.logout-button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* ---------- Page title: one color, smaller ---------- */
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+}
+
+.page-intro h1 {
+  color: var(--text);
+  font-size: clamp(30px, 3.2vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.page-intro h1 em { color: inherit; font-style: normal; }
+
+/* ---------- Card ---------- */
+.startup-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.startup-main,
+.progress-block { border-bottom-color: var(--border); }
+
+.startup-copy h2 {
+  color: var(--text);
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.startup-copy p {
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Small labels: sentence case instead of SHOUTING + wide tracking.
+   (lowercase + uppercase first letter gives "Raised so far" without editing the HTML) */
+.section-label,
+.funding-total span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+.section-label::first-letter,
+.funding-total span::first-letter { text-transform: uppercase; }
+
+.startup-day {
+  color: var(--text-2);
+  border-color: var(--border);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+/* ---------- Big numbers ---------- */
+.funding-total strong,
+.your-bid {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.funding-total strong { color: var(--accent); }
+.your-bid { color: var(--text); }          /* no more random green */
+
+/* The little "L" no longer looks like a glitch */
+.funding-total small,
+.funding-total strong small,
+.your-bid small {
+  margin-left: 3px;
+  color: var(--muted);
+  font-size: 0.45em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---------- Progress ---------- */
+.progress-caption {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.progress-track { background: var(--surface-2); }
+.progress-track span { background: var(--accent); }
+
+.progress-foot {
+  color: var(--muted);
+  font-size: 13px;
+}
+.progress-foot span:last-child {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Bid form ---------- */
+.bid-panel label {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.bid-panel label .unit-label,
+.unit-label {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ONE container, ONE border, ONE focus ring */
+.amount-input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.amount-input:focus-within {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Kill the inner outline that was creating the second gold box */
+.amount-input input,
+.amount-input input:focus,
+.amount-input input:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+.amount-input input {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+}
+.amount-input input::placeholder { color: #6a6a6a; }
+
+.amount-input > span {
+  color: var(--text-2);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Stepper buttons: no outline of their own, subtle hover/focus fill instead */
+.amount-step {
+  color: var(--text-2);
+}
+.amount-step:hover:not(:disabled) {
+  color: var(--accent);
+  background: rgba(224, 185, 95, 0.1);
+}
+.amount-step:focus,
+.amount-step:focus-visible {
+  outline: none;
+  background: rgba(224, 185, 95, 0.1);
+}
+
+/* Primary button */
+.primary-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #141414;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 1;
+}
+.primary-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+/* Disabled: clearly grey, not a muddy faded gold */
+.primary-button:disabled {
+  opacity: 1;
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: #6f6f6f;
+  cursor: not-allowed;
+}
+
+.input-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- Footer / links ---------- */
+.portal-footer { border-top-color: var(--border); }
+
+.public-dashboard-link {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: lowercase;
+}
+.public-dashboard-link span::first-letter { text-transform: uppercase; }
+.public-dashboard-link:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Live pill (green kept only for the "live" status) ---------- */
+.live-pill {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.empty-state h2 {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.empty-state p { color: var(--text-2); }
+.empty-symbol { color: var(--accent); }
+
+/* ---------- Mobile sizing ---------- */
+@media (max-width: 650px) {
+  .page-intro h1 { font-size: clamp(26px, 7vw, 32px); }
+  .startup-copy h2 { font-size: 24px; }
+  .funding-total strong,
+  .your-bid { font-size: 34px; }
+}
+/* Larger stepper buttons with their own background */
+.amount-input {
+  align-items: stretch;
+  gap: 6px;
+  padding: 4px;
+  min-height: 56px;
+}
+
+.amount-step {
+  flex: 0 0 52px;
+  width: 52px;
+  min-height: 46px;
+  color: var(--text);
+  background: #2a2a2a;
+  border-radius: 2px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.amount-step:hover:not(:disabled),
+.amount-step:focus-visible {
+  color: #141414;
+  background: var(--accent);
+}
+
+.amount-step:active:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.amount-step:disabled {
+  color: #5a5a5a;
+  background: #212121;
+}
+
+.amount-input > span {
+  align-self: center;
+}
+
+@media (max-width: 650px) {
+  .amount-step {
+    flex-basis: 48px;
+    width: 48px;
+  }
+}
+
+/* Remove the two lines between the progress bar and the bid section */
+.progress-block {
+  border-bottom: 0;
+}
+
+.bid-panel {
+  border-top: 0 !important;
+}
+
+.bid-panel::before,
+.bid-panel::after {
+  display: none;
+}
+/* Bid amount box at 70% width, right edge stays where it is */
+.amount-input {
+  width: 70%;
+  justify-self: end;   /* desktop/tablet: grid, anchors to the right end */
+}
+
+@media (max-width: 650px) {
+  .amount-input {
+    flex: 0 0 auto;
+    width: 70%;
+    align-self: flex-end;   /* mobile: stacked layout, anchors to the right end */
+  }
+}
+/* Align label and hint with the left edge of the (70% wide) amount box */
+.bid-panel form {
+  --row-gap: 12px;
+  /* left offset = 30% of the first grid column */
+  --box-offset: calc((100% - var(--row-gap)) * 0.3 / 1.55);
+}
+
+.bid-panel label,
+.bid-panel .input-hint {
+  padding-left: var(--box-offset);
+}
+
+@media (max-width: 900px) {
+  .bid-panel form {
+    --row-gap: 8px;
+  }
+}
+
+/* Mobile: box is stacked and 70% wide, anchored right */
+@media (max-width: 650px) {
+  .bid-panel label,
+  .bid-panel .input-hint {
+    padding-left: 30%;
+  }
+}
+/* Keep the progress footer on one line, tighten spacing on small screens */
+.progress-foot,
+.progress-foot span {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .progress-block { padding: 16px 0 8px; }
+  .bid-panel      { padding-top: 14px; }
+}
