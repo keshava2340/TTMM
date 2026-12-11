@@ -1,0 +1,175 @@
+<div class="event-control-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">EVENT OPERATIONS</span>
+      <h1>Live Event Control</h1>
+      <p>Manage the live TTMM event and control investor bidding.</p>
+    </div>
+
+    <span
+      class="live-badge"
+      [class.disabled]="!eventControl.allow_bids">
+      ● {{ eventControl.allow_bids ? 'BIDDING LIVE' : 'BIDDING PAUSED' }}
+    </span>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="success" class="success-message">
+    {{ success }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Loading event configuration...
+  </div>
+
+  <div class="control-grid" *ngIf="!loading">
+
+    <!-- EVENT CONFIGURATION -->
+
+    <section class="control-card">
+
+      <div class="card-heading">
+        <div class="card-icon">◇</div>
+        <div>
+          <h2>Event Configuration</h2>
+          <p>Configure the current event session.</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Event Day</label>
+
+        <select [(ngModel)]="eventControl.day">
+          <option [ngValue]="1">Day 1</option>
+          <option [ngValue]="2">Day 2</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Active Startup</label>
+
+        <select [(ngModel)]="eventControl.current_startup">
+          <option [ngValue]="null">Select a startup</option>
+
+          <option
+            *ngFor="let startup of startups"
+            [ngValue]="startup.id">
+            {{ startup.name }} ({{ startup.status }})
+          </option>
+        </select>
+
+        <small>
+          This startup will be displayed on the investor dashboard.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Current Scene</label>
+
+        <input
+          type="number"
+          min="0"
+          max="2"
+          [(ngModel)]="eventControl.scene">
+      </div>
+
+      <div class="form-group">
+        <label>Required Bidding Amount (Lakhs)</label>
+
+        <input
+          type="number"
+          min="0"
+          [(ngModel)]="eventControl.required_bidding_amount">
+      </div>
+
+      <button
+        class="save-button"
+        (click)="saveSettings()"
+        [disabled]="saving">
+
+        {{ saving ? 'Saving...' : 'Save Event Configuration' }}
+
+      </button>
+
+    </section>
+
+    <!-- BIDDING MANAGEMENT -->
+
+    <section class="control-card">
+
+      <div class="card-heading">
+        <div class="card-icon">⇄</div>
+        <div>
+          <h2>Bidding Management</h2>
+          <p>Control investor bidding activity.</p>
+        </div>
+      </div>
+
+      <div
+        class="bidding-box"
+        [class.bidding-off]="!eventControl.allow_bids">
+
+        <div>
+          <h3>Bidding {{ eventControl.allow_bids ? 'Enabled' : 'Disabled' }}</h3>
+
+          <p>
+            {{
+              eventControl.allow_bids
+                ? 'Investors can currently place bids.'
+                : 'Investors cannot currently place bids.'
+            }}
+          </p>
+        </div>
+
+        <button
+          class="toggle-button"
+          [class.off]="!eventControl.allow_bids"
+          (click)="toggleBidding()"
+          [disabled]="saving">
+
+          {{ eventControl.allow_bids ? 'ON' : 'OFF' }}
+
+        </button>
+
+      </div>
+
+      <div class="warning-box">
+        Changes will take effect after saving.
+      </div>
+
+    </section>
+
+    <!-- PUBLIC DASHBOARD -->
+
+    <section class="control-card">
+
+      <div class="card-heading">
+        <div class="card-icon">↻</div>
+        <div>
+          <h2>Public Dashboard</h2>
+          <p>Refresh the public-facing event display.</p>
+        </div>
+      </div>
+
+      <p class="reload-description">
+        Trigger a reload signal for connected public dashboards.
+      </p>
+
+      <button
+        class="reload-button"
+        (click)="forceReload()"
+        [disabled]="saving">
+
+        ↻ Force Reload
+
+      </button>
+
+    </section>
+
+  </div>
+
+</div>

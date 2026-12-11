@@ -1,0 +1,283 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f5f9;
+  color: #25232d;
+  font-family: Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  background: #17151e;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 20px;
+}
+
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #6944a0;
+  color: white;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.brand-text h2 {
+  font-size: 15px;
+  margin: 0 0 5px;
+  letter-spacing: 1px;
+}
+
+.brand-text span {
+  font-size: 9px;
+  color: #a69bb8;
+  letter-spacing: 1.2px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: #302b39;
+  margin: 0 18px 15px;
+}
+
+.navigation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 13px;
+}
+
+.menu-section {
+  margin-bottom: 23px;
+}
+
+.section-title {
+  color: #81788f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  padding: 0 10px;
+  margin-bottom: 9px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 11px;
+  margin-bottom: 3px;
+  color: #c2bdcc;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.menu-item:hover {
+  background: #292431;
+  color: white;
+}
+
+.menu-item.active {
+  background: #382052;
+  color: white;
+  border-left: 3px solid #a47bdb;
+  padding-left: 8px;
+}
+
+.menu-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+}
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+  border-top: 1px solid #302b39;
+  padding: 17px;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 17px;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #6944a0;
+  font-weight: 800;
+}
+
+.admin-profile strong,
+.admin-profile span {
+  display: block;
+}
+
+.admin-profile strong {
+  font-size: 12px;
+}
+
+.admin-profile span {
+  color: #928a9e;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.logout-button {
+  width: 100%;
+  padding: 11px;
+  background: #292431;
+  border: 1px solid #403849;
+  border-radius: 6px;
+  color: #e2dce9;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.logout-button:hover {
+  background: #403047;
+}
+
+/* MAIN AREA */
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 62px;
+  background: white;
+  border-bottom: 1px solid #e8e6ed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+.breadcrumb {
+  color: #898391;
+  font-size: 12px;
+}
+
+.breadcrumb-separator {
+  margin: 0 10px;
+  color: #bbb5c4;
+}
+
+.breadcrumb-current {
+  font-size: 12px;
+  font-weight: 700;
+  color: #382052;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #77717f;
+}
+
+.online-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #27ae70;
+}
+
+.page-content {
+  padding: 30px;
+  min-height: calc(100vh - 62px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .page-content {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    width: 70px;
+    min-width: 70px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 20px 5px;
+  }
+
+  .brand-text,
+  .section-title,
+  .menu-item span:not(.menu-icon),
+  .admin-profile > div:not(.profile-avatar),
+  .logout-button {
+    display: none;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+
+  .menu-icon {
+    font-size: 19px;
+  }
+
+  .sidebar-bottom {
+    display: flex;
+    justify-content: center;
+  }
+
+  .admin-profile {
+    margin: 0;
+  }
+
+  .topbar {
+    padding: 0 15px;
+  }
+
+  .page-content {
+    padding: 12px;
+  }
+}

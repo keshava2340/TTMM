@@ -1,0 +1,202 @@
+<div class="management-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">MANAGEMENT</span>
+      <h1>Startups</h1>
+      <p>Manage participating startups, funding targets and presentations.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Add Startup
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      [(ngModel)]="search"
+      placeholder="Search startups...">
+
+    <span>{{ filteredStartups.length }} startups</span>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="table-card">
+
+    <div class="loading" *ngIf="loading">
+      Loading startups...
+    </div>
+
+    <table *ngIf="!loading">
+
+      <thead>
+        <tr>
+          <th>STARTUP</th>
+          <th>DAY</th>
+          <th>TOTAL FUNDING</th>
+          <th>TARGET</th>
+          <th>STATUS</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let startup of filteredStartups">
+
+          <td>
+            <div class="startup-cell">
+
+              <img
+                *ngIf="startup.image"
+                [src]="startup.image"
+                alt="Startup logo">
+
+              <div class="avatar" *ngIf="!startup.image">
+                {{ startup.name.charAt(0).toUpperCase() }}
+              </div>
+
+              <strong>{{ startup.name }}</strong>
+
+            </div>
+          </td>
+
+          <td>Day {{ startup.day }}</td>
+
+          <td class="amount">
+            ₹{{ startup.total_bid }}L
+          </td>
+
+          <td>₹{{ startup.target_amount }}L</td>
+
+          <td>
+            <span
+              class="status"
+              [class.on-stage]="startup.status === 'ON_STAGE'"
+              [class.completed]="startup.status === 'COMPLETED'">
+              {{ startup.status }}
+            </span>
+          </td>
+
+          <td>
+            <div class="actions">
+
+              <button
+                class="edit-btn"
+                (click)="openEditForm(startup)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteStartup(startup)">
+                Delete
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredStartups.length === 0">
+          <td colspan="6" class="empty">
+            No startups found.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<!-- ADD / EDIT STARTUP MODAL -->
+
+<div class="modal-overlay" *ngIf="showForm">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <h2>{{ editingStartup ? 'Edit Startup' : 'Add Startup' }}</h2>
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="showForm = false">
+        ×
+      </button>
+    </div>
+
+    <form (ngSubmit)="saveStartup()">
+
+      <label>Startup Name</label>
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="form.name"
+        required>
+
+      <label>Event Day</label>
+      <select name="day" [(ngModel)]="form.day">
+        <option [ngValue]="1">Day 1</option>
+        <option [ngValue]="2">Day 2</option>
+      </select>
+
+      <label>Funding Target</label>
+      <select name="target" [(ngModel)]="form.target_amount">
+        <option [ngValue]="24">₹24 Lakhs</option>
+        <option [ngValue]="35">₹35 Lakhs</option>
+      </select>
+
+      <label>Startup Status</label>
+      <select name="status" [(ngModel)]="form.status">
+        <option value="REGISTERED">Registered</option>
+        <option value="ON_STAGE">On Stage</option>
+        <option value="COMPLETED">Completed</option>
+      </select>
+
+      <label>Startup Description</label>
+      <textarea
+        name="overview"
+        [(ngModel)]="form.bid_overview"
+        rows="3">
+      </textarea>
+
+      <label>Startup Logo</label>
+      <input
+        type="file"
+        accept="image/*"
+        (change)="selectImage($event)">
+
+      <label>Startup Presentation (PPT/PDF)</label>
+      <input
+        type="file"
+        accept=".ppt,.pptx,.pdf"
+        (change)="selectPpt($event)">
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="showForm = false">
+          Cancel
+        </button>
+
+        <button type="submit" class="primary-btn">
+          {{ editingStartup ? 'Update Startup' : 'Save Startup' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

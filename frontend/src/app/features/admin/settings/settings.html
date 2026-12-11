@@ -1,0 +1,255 @@
+<div class="settings-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h1>Settings</h1>
+      <p>Manage your admin preferences and dashboard experience.</p>
+    </div>
+
+    <button class="save-button" (click)="saveSettings()">
+      Save Changes
+    </button>
+  </div>
+
+  <div class="success-message" *ngIf="saved">
+    ✓ Your settings have been saved successfully.
+  </div>
+
+  <div class="settings-layout">
+
+    <!-- LEFT NAVIGATION -->
+
+    <div class="settings-navigation">
+      <div class="nav-title">SETTINGS</div>
+
+      <a href="#profile" class="active">♙ &nbsp; Profile</a>
+      <a href="#notifications">♧ &nbsp; Notifications</a>
+      <a href="#preferences">⚙ &nbsp; Preferences</a>
+      <a href="#organization">▦ &nbsp; Organization</a>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+
+    <div class="settings-content">
+
+      <!-- PROFILE -->
+
+      <section class="settings-card" id="profile">
+
+        <div class="section-heading">
+          <div>
+            <h2>Admin Profile</h2>
+            <p>Basic information about the administrator.</p>
+          </div>
+
+          <div class="section-icon">♙</div>
+        </div>
+
+        <div class="profile-preview">
+          <div class="profile-avatar">
+            {{ settings.adminName.charAt(0).toUpperCase() || 'A' }}
+          </div>
+
+          <div>
+            <h3>{{ settings.adminName }}</h3>
+            <p>System Administrator</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Admin Name</label>
+            <input
+              type="text"
+              [(ngModel)]="settings.adminName"
+              placeholder="Enter admin name">
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              [(ngModel)]="settings.adminEmail"
+              placeholder="Enter email address">
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- NOTIFICATIONS -->
+
+      <section class="settings-card" id="notifications">
+
+        <div class="section-heading">
+          <div>
+            <h2>Notifications</h2>
+            <p>Control which alerts you want to see.</p>
+          </div>
+
+          <div class="section-icon">♧</div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Email Notifications</h3>
+            <p>Receive administrative updates through email.</p>
+          </div>
+
+          <label class="switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.emailNotifications">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Event Alerts</h3>
+            <p>Receive alerts about event status and changes.</p>
+          </div>
+
+          <label class="switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.eventAlerts">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Investment Alerts</h3>
+            <p>Receive alerts when new investments are recorded.</p>
+          </div>
+
+          <label class="switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.bidAlerts">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+      </section>
+
+      <!-- PREFERENCES -->
+
+      <section class="settings-card" id="preferences">
+
+        <div class="section-heading">
+          <div>
+            <h2>Dashboard Preferences</h2>
+            <p>Customize how information appears on your dashboard.</p>
+          </div>
+
+          <div class="section-icon">⚙</div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Compact Tables</h3>
+            <p>Use smaller spacing in administrative tables.</p>
+          </div>
+
+          <label class="switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.compactTable">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Dashboard Statistics</h3>
+            <p>Display summary statistics on the dashboard.</p>
+          </div>
+
+          <label class="switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.showDashboardStats">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Dark Mode Preference</h3>
+            <p>Save your preference for a dark interface.</p>
+          </div>
+
+          <label class="switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.darkMode">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+      </section>
+
+      <!-- ORGANIZATION -->
+
+      <section class="settings-card" id="organization">
+
+        <div class="section-heading">
+          <div>
+            <h2>Organization</h2>
+            <p>Organization information for this admin panel.</p>
+          </div>
+
+          <div class="section-icon">▦</div>
+        </div>
+
+        <div class="form-group">
+          <label>Organization Name</label>
+          <input
+            type="text"
+            [(ngModel)]="settings.organization">
+        </div>
+
+        <div class="organization-info">
+          <span>PLATFORM</span>
+          <strong>Ten Minute Millionaire (TTMM)</strong>
+
+          <span>ORGANIZER</span>
+          <strong>Entrepreneurship Cell, IIT Bombay</strong>
+        </div>
+
+      </section>
+
+      <!-- DANGER ZONE -->
+
+      <section class="settings-card danger-card">
+
+        <div>
+          <h2>Reset Preferences</h2>
+          <p>Restore all settings to their default values.</p>
+        </div>
+
+        <button class="reset-button" (click)="resetSettings()">
+          Reset Settings
+        </button>
+
+      </section>
+
+      <div class="bottom-actions">
+        <button class="reset-text" (click)="resetSettings()">
+          Reset
+        </button>
+
+        <button class="save-button" (click)="saveSettings()">
+          Save Changes
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

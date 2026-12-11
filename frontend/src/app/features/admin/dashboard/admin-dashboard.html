@@ -1,0 +1,90 @@
+<div class="admin-dashboard">
+
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">TTMM MANAGEMENT SYSTEM</p>
+      <h1>Admin Dashboard</h1>
+      <p class="subtitle">Manage your event from one place.</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadDashboard()">
+      ↻ Refresh
+    </button>
+  </header>
+
+  <div class="loading" *ngIf="loading">
+    Loading dashboard...
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <ng-container *ngIf="dashboard && !loading">
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <span class="stat-label">TOTAL INVESTORS</span>
+        <h2>{{ dashboard.total_investors }}</h2>
+        <span class="stat-description">Registered investors</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">TOTAL STARTUPS</span>
+        <h2>{{ dashboard.total_startups }}</h2>
+        <span class="stat-description">Participating startups</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">TOTAL FUNDING</span>
+        <h2>₹{{ dashboard.total_funding }}L</h2>
+        <span class="stat-description">Total investment commitments</span>
+      </div>
+
+    </section>
+
+    <section class="event-card">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE EVENT</p>
+          <h2>Event Overview</h2>
+        </div>
+
+        <span
+          class="status-pill"
+          [class.enabled]="dashboard.allow_bids">
+          {{ biddingStatus }}
+        </span>
+      </div>
+
+      <div class="event-details">
+
+        <div class="detail">
+          <span>Active Startup</span>
+          <strong>{{ dashboard.current_startup || 'None selected' }}</strong>
+        </div>
+
+        <div class="detail">
+          <span>Current Day</span>
+          <strong>{{ dashboard.current_day ?? 'Not set' }}</strong>
+        </div>
+
+        <div class="detail">
+          <span>Current Scene</span>
+          <strong>{{ dashboard.current_scene ?? 'Not set' }}</strong>
+        </div>
+
+        <div class="detail">
+          <span>Bidding</span>
+          <strong>{{ biddingStatus }}</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+  </ng-container>
+
+</div>

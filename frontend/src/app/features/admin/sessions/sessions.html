@@ -1,0 +1,179 @@
+<div class="sessions-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">EVENT MANAGEMENT</span>
+      <h1>Startup Sessions</h1>
+      <p>View completed startup sessions and their final investments.</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadSessions()">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      [(ngModel)]="search"
+      placeholder="Search completed startups...">
+
+    <span>{{ filteredSessions.length }} completed sessions</span>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="table-card">
+
+    <div class="loading" *ngIf="loading">
+      Loading completed sessions...
+    </div>
+
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>STARTUP</th>
+          <th>DAY</th>
+          <th>TOTAL FUNDING</th>
+          <th>TARGET</th>
+          <th>INVESTORS</th>
+          <th>STATUS</th>
+          <th>ACTION</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let session of filteredSessions">
+
+          <td><strong>{{ session.startup_name }}</strong></td>
+
+          <td>Day {{ session.day }}</td>
+
+          <td class="amount">₹{{ session.total_funding }}L</td>
+
+          <td>₹{{ session.target_amount }}L</td>
+
+          <td>{{ session.investor_count }}</td>
+
+          <td>
+            <span class="completed-badge">COMPLETED</span>
+          </td>
+
+          <td>
+            <button
+              class="view-btn"
+              (click)="openSession(session)">
+              View Details
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredSessions.length === 0">
+          <td colspan="7" class="empty">
+            No completed startup sessions found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<!-- SESSION DETAILS MODAL -->
+
+<div class="modal-overlay" *ngIf="detailsLoading || selectedSession">
+
+  <div class="modal">
+
+    <div *ngIf="detailsLoading" class="loading">
+      Loading session details...
+    </div>
+
+    <ng-container *ngIf="selectedSession">
+
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">COMPLETED SESSION</span>
+          <h2>{{ selectedSession.startup_name }}</h2>
+          <p>Day {{ selectedSession.day }}</p>
+        </div>
+
+        <button class="close-btn" (click)="closeSession()">×</button>
+      </div>
+
+      <div class="summary-grid">
+        <div>
+          <span>Total Funding</span>
+          <strong>₹{{ selectedSession.total_funding }}L</strong>
+        </div>
+
+        <div>
+          <span>Funding Target</span>
+          <strong>₹{{ selectedSession.target_amount }}L</strong>
+        </div>
+
+        <div>
+          <span>Investors Listed</span>
+          <strong>{{ selectedSession.investors.length }}</strong>
+        </div>
+      </div>
+
+      <div class="investor-heading">
+        <h3>Investor Contributions</h3>
+
+        <button class="download-btn" (click)="downloadCSV()">
+          ↓ Download CSV
+        </button>
+      </div>
+
+      <div class="investor-table-wrapper">
+
+        <table class="investor-table">
+
+          <thead>
+            <tr>
+              <th>INVESTOR</th>
+              <th>INVESTMENT</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let investor of selectedSession.investors">
+
+              <td>
+                <div class="investor-cell">
+
+                  <img
+                    *ngIf="investor.image"
+                    [src]="investor.image"
+                    [alt]="investor.investor_name">
+
+                  <div class="avatar" *ngIf="!investor.image">
+                    {{ investor.investor_name.charAt(0).toUpperCase() }}
+                  </div>
+
+                  <strong>{{ investor.investor_name }}</strong>
+
+                </div>
+              </td>
+
+              <td class="amount">
+                ₹{{ investor.amount }}L
+              </td>
+
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</div>

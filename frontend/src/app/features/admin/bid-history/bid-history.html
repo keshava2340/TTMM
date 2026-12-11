@@ -1,0 +1,178 @@
+<div class="history-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">TRANSACTION RECORDS</span>
+      <h1>Bid History</h1>
+      <p>Complete record of investments made during the event.</p>
+    </div>
+
+    <div class="heading-actions">
+      <button class="refresh-btn" (click)="loadHistory()">
+        ↻ Refresh
+      </button>
+
+      <button class="export-btn" (click)="exportCSV()">
+        ↓ Export CSV
+      </button>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    Loading transaction history...
+  </div>
+
+  <div *ngIf="!loading">
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card primary">
+        <span>Total Investment</span>
+        <h2>₹{{ totalFunding | number:'1.0-2' }}L</h2>
+        <small>Across all recorded transactions</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Total Transactions</span>
+        <h2>{{ totalBids }}</h2>
+        <small>Recorded investment entries</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Unique Investors</span>
+        <h2>{{ uniqueInvestors }}</h2>
+        <small>Investors who have bid</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Average Investment</span>
+        <h2>₹{{ averageBid | number:'1.0-2' }}L</h2>
+        <small>Average per transaction</small>
+      </div>
+
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="filter-section">
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          [(ngModel)]="search"
+          placeholder="Search investor or startup...">
+      </div>
+
+      <select [(ngModel)]="selectedDay">
+        <option value="ALL">All Days</option>
+        <option value="1">Day 1</option>
+        <option value="2">Day 2</option>
+      </select>
+
+      <select [(ngModel)]="sortOrder">
+        <option value="NEWEST">Newest First</option>
+        <option value="HIGHEST">Highest Amount</option>
+        <option value="LOWEST">Lowest Amount</option>
+      </select>
+
+    </div>
+
+    <!-- TABLE HEADER -->
+
+    <div class="table-heading">
+      <div>
+        <h2>All Transactions</h2>
+        <p>{{ filteredInvestments.length }} records found</p>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-card">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>INVESTOR</th>
+            <th>STARTUP</th>
+            <th>INVESTMENT</th>
+            <th>EVENT DAY</th>
+            <th>DATE & TIME</th>
+            <th>TRANSACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of filteredInvestments">
+
+            <td>
+              <div class="investor-cell">
+                <div class="avatar">
+                  {{ getInvestorName(item).charAt(0).toUpperCase() }}
+                </div>
+
+                <strong>{{ getInvestorName(item) }}</strong>
+              </div>
+            </td>
+
+            <td>
+              <strong>{{ getStartupName(item) }}</strong>
+            </td>
+
+            <td class="amount">
+              ₹{{ getAmount(item) }}L
+            </td>
+
+            <td>
+              <span class="day-badge">
+                Day {{ item.day || 'N/A' }}
+              </span>
+            </td>
+
+            <td class="date-cell">
+              <ng-container *ngIf="getDate(item).getTime() !== 0; else noDate">
+                {{ getDate(item) | date:'dd MMM yyyy, hh:mm a' }}
+              </ng-container>
+
+              <ng-template #noDate>
+                Not available
+              </ng-template>
+            </td>
+
+            <td>
+              <span class="transaction-badge">
+                RECORDED
+              </span>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredInvestments.length === 0">
+            <td colspan="6" class="empty-state">
+              No transactions found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="footer-note">
+      Showing {{ filteredInvestments.length }} of
+      {{ totalBids }} recorded transactions.
+    </div>
+
+  </div>
+
+</div>

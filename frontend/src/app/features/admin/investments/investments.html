@@ -1,0 +1,119 @@
+<div class="management-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">FINANCIAL MANAGEMENT</span>
+      <h1>Investments</h1>
+      <p>Monitor investments made by investors across participating startups.</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadInvestments()">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span>Total Investment</span>
+      <h2>₹{{ totalFunding | number:'1.0-2' }}L</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Total Transactions</span>
+      <h2>{{ filteredInvestments.length }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Investors</span>
+      <h2>{{ investorCount }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Startups</span>
+      <h2>{{ startupCount }}</h2>
+    </div>
+
+  </div>
+
+  <div class="filter-card">
+
+    <input
+      type="text"
+      [(ngModel)]="search"
+      placeholder="Search investor or startup...">
+
+    <select [(ngModel)]="selectedStartup">
+      <option value="ALL">All Startups</option>
+      <option *ngFor="let startup of startups" [value]="startup">
+        {{ startup }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="selectedDay">
+      <option value="ALL">All Days</option>
+      <option value="1">Day 1</option>
+      <option value="2">Day 2</option>
+    </select>
+
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="table-card">
+
+    <div class="loading" *ngIf="loading">
+      Loading investments...
+    </div>
+
+    <table *ngIf="!loading">
+
+      <thead>
+        <tr>
+          <th>INVESTOR</th>
+          <th>STARTUP</th>
+          <th>DAY</th>
+          <th>INVESTMENT</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of filteredInvestments">
+
+          <td>
+            <div class="investor-cell">
+              <div class="avatar">
+                {{ (item.investor_name || 'I').charAt(0).toUpperCase() }}
+              </div>
+              <strong>{{ item.investor_name || 'Unknown Investor' }}</strong>
+            </div>
+          </td>
+
+          <td>{{ item.startup_name || 'Unknown Startup' }}</td>
+
+          <td>
+            <span class="day-badge">DAY {{ item.day }}</span>
+          </td>
+
+          <td class="amount">
+            ₹{{ item.amount ?? item.funding ?? 0 }}L
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredInvestments.length === 0">
+          <td colspan="4" class="empty">
+            No investments found.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

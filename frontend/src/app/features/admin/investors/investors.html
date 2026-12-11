@@ -1,0 +1,160 @@
+<div class="management-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">MANAGEMENT</span>
+      <h1>Investors</h1>
+      <p>Manage registered investors and their profiles.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Add Investor
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      [(ngModel)]="search"
+      placeholder="Search by investor name or username...">
+
+    <span>{{ filteredInvestors.length }} investors</span>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="table-card">
+
+    <div class="loading" *ngIf="loading">
+      Loading investors...
+    </div>
+
+    <table *ngIf="!loading">
+
+      <thead>
+        <tr>
+          <th>INVESTOR</th>
+          <th>USERNAME</th>
+          <th>TOTAL INVESTMENT</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let investor of filteredInvestors">
+
+          <td>
+            <div class="investor-cell">
+
+              <img
+                *ngIf="investor.image"
+                [src]="investor.image"
+                alt="Investor">
+
+              <div class="avatar" *ngIf="!investor.image">
+                {{ investor.name.charAt(0).toUpperCase() }}
+              </div>
+
+              <strong>{{ investor.name }}</strong>
+
+            </div>
+          </td>
+
+          <td>{{ investor.username }}</td>
+
+          <td class="amount">
+            ₹{{ investor.total_funding }}L
+          </td>
+
+          <td>
+            <div class="actions">
+              <button class="edit-btn"
+                (click)="openEditForm(investor)">
+                Edit
+              </button>
+
+              <button class="delete-btn"
+                (click)="deactivateInvestor(investor)">
+                Deactivate
+              </button>
+            </div>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredInvestors.length === 0">
+          <td colspan="4" class="empty">
+            No investors found.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<!-- ADD / EDIT MODAL -->
+
+<div class="modal-overlay" *ngIf="showForm">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <h2>{{ editingInvestor ? 'Edit Investor' : 'Add Investor' }}</h2>
+      <button class="close-btn" (click)="showForm = false">×</button>
+    </div>
+
+    <form (ngSubmit)="saveInvestor()">
+
+      <label>Investor Name</label>
+      <input
+        type="text"
+        [(ngModel)]="form.name"
+        name="name"
+        required>
+
+      <ng-container *ngIf="!editingInvestor">
+        <label>Username</label>
+        <input
+          type="text"
+          [(ngModel)]="form.username"
+          name="username"
+          required>
+
+        <label>Password</label>
+        <input
+          type="password"
+          [(ngModel)]="form.password"
+          name="password"
+          required>
+      </ng-container>
+
+      <label>Profile Picture</label>
+      <input
+        type="file"
+        accept="image/*"
+        (change)="selectImage($event)">
+
+      <div class="modal-actions">
+        <button type="button"
+          class="cancel-btn"
+          (click)="showForm = false">
+          Cancel
+        </button>
+
+        <button type="submit" class="primary-btn">
+          Save Investor
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

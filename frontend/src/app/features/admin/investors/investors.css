@@ -1,0 +1,249 @@
+.management-page {
+  color: #292532;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: #805cae;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.page-heading h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.page-heading p {
+  color: #85818d;
+  font-size: 14px;
+}
+
+.primary-btn {
+  background: #382052;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: #55347b;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 15px;
+}
+
+.toolbar input {
+  width: 65%;
+  padding: 13px;
+  border: 1px solid #e2dfe8;
+  border-radius: 7px;
+  background: white;
+  outline: none;
+}
+
+.toolbar span {
+  color: #817c89;
+  font-size: 13px;
+}
+
+.table-card {
+  background: white;
+  border: 1px solid #eae8ef;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: #f1eff5;
+}
+
+th {
+  padding: 16px;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: #716b7b;
+}
+
+td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #efedf2;
+  font-size: 13px;
+}
+
+tbody tr:hover {
+  background: #faf9fc;
+}
+
+.investor-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.investor-cell img,
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  background: #e9def6;
+  color: #58367d;
+  font-weight: 800;
+}
+
+.amount {
+  color: #382052;
+  font-weight: 800;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn,
+.cancel-btn {
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.edit-btn {
+  border: 1px solid #d9c8ec;
+  background: #f5effb;
+  color: #603e85;
+}
+
+.delete-btn {
+  border: 1px solid #f0cccc;
+  background: #fff3f3;
+  color: #b54141;
+}
+
+.empty,
+.loading {
+  padding: 35px;
+  text-align: center;
+  color: #888;
+}
+
+.error-message {
+  padding: 12px;
+  color: #b54141;
+  background: #fff0f0;
+  border-radius: 7px;
+  margin-bottom: 15px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 12, 22, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-header h2 {
+  font-size: 21px;
+}
+
+.close-btn {
+  border: none;
+  background: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.modal form label {
+  display: block;
+  margin: 17px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.modal form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd8e5;
+  border-radius: 6px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.cancel-btn {
+  border: 1px solid #ddd;
+  background: white;
+  color: #555;
+}
+
+@media (max-width: 650px) {
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

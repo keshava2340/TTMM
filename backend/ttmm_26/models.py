@@ -6,6 +6,7 @@ from django.db.models.signals import post_save, pre_save
 from django.dispatch import receiver
 from django.utils import timezone
 from django.core.validators import MinValueValidator
+from django.db import transaction
 
 User = get_user_model()
 
@@ -24,8 +25,11 @@ def upload_ppt(instance, filename):
 
 class Investor(models.Model):
     user = models.OneToOneField(
-        User, on_delete=models.CASCADE, related_name="ttmm_26_investor"
+        User,
+        on_delete=models.CASCADE,
+        related_name="ttmm_26_investor"
     )
+
     name = models.CharField(max_length=300)
     image = models.FileField(upload_to=upload_image, blank=True, null=True)
 
@@ -34,8 +38,19 @@ class Investor(models.Model):
 
     @property
     def total_funding(self):
-        total = self.fundings.aggregate(Sum("amount"))["amount__sum"]
-        return total if total else 0
+        total = self.funding_set.aggregate(
+            Sum("funding")
+        )["funding__sum"]
+
+        return total or 0
+
+@property
+def total_funding(self):
+    total = self.funding_set.aggregate(
+        Sum("funding")
+    )["funding__sum"]
+
+    return total if total else 0
 
 
 day_choices = (
@@ -134,26 +149,6 @@ def pre_save_portal_control(sender, instance, **kwargs):
             instance.allow_bids = True
 
 
-@receiver(post_save, sender=PortalControl, dispatch_uid="portal_control_update_startup_status_26")
-def update_startup_status(sender, instance, **kwargs):
-    if instance.control_name != "ttmm":
-        return
-
-    if instance.current_scene == 1 and instance.current_startup_id:
-        Startup.objects.filter(
-            status="ON_STAGE"
-        ).exclude(
-            pk=instance.current_startup_id
-        ).update(status="COMPLETED")
-
-        Startup.objects.filter(
-            pk=instance.current_startup_id
-        ).update(status="ON_STAGE")
-
-    else:
-        Startup.objects.filter(
-            status="ON_STAGE"
-        ).update(status="COMPLETED")
 
 
 @receiver(post_save, sender=PortalControl, dispatch_uid="portal_control_changed_26")
@@ -165,7 +160,63 @@ def portal_control_changed(sender, instance, created, **kwargs):
                 instance.current_startup.total_bid if instance.current_startup else None
             )
 
+@receiver(
+    post_save,
+    sender=Startup,
+    dispatch_uid="startup_controls_active_portal_26"
+)
+def sync_startup_with_portal(sender, instance, **kwargs):
 
+    with transaction.atomic():
+
+        portal = PortalControl.objects.filter(
+            control_name="ttmm"
+        ).first()
+
+        if portal is None:
+            return
+
+        # If a startup becomes ON_STAGE,
+        # automatically make it the active startup.
+        if instance.status == "ON_STAGE":
+
+            # Only one startup can be ON_STAGE.
+            Startup.objects.filter(
+                status="ON_STAGE"
+            ).exclude(
+                pk=instance.pk
+            ).update(
+                status="COMPLETED"
+            )
+
+            # Update the selected startup.
+            PortalControl.objects.filter(
+                control_name="ttmm"
+            ).update(
+                current_startup_id=instance.pk
+            )
+
+        # If the selected startup is no longer ON_STAGE,
+        # select another ON_STAGE startup if one exists.
+        elif portal.current_startup_id == instance.pk:
+
+            next_startup = Startup.objects.filter(
+                status="ON_STAGE"
+            ).exclude(
+                pk=instance.pk
+            ).first()
+
+            PortalControl.objects.filter(
+                control_name="ttmm"
+            ).update(
+                current_startup_id=(
+                    next_startup.pk if next_startup else None
+                )
+            )
+
+        # Clear cached PortalControl data.
+        PortalControl.objects._ttmm = None
+        PortalControl.objects._total_bid = None
 class FundingManager(models.Manager):
     _funded_investors = None
 

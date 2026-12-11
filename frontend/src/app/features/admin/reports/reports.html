@@ -1,0 +1,229 @@
+<div class="reports-page">
+
+  <!-- HEADER -->
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">ANALYTICS & INSIGHTS</span>
+      <h1>Reports & Analytics</h1>
+      <p>Monitor funding performance and analyse event activity.</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadReports()">
+      ↻ Refresh Data
+    </button>
+  </div>
+
+  <!-- ERROR -->
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <!-- LOADING -->
+
+  <div class="loading" *ngIf="loading">
+    Loading reports...
+  </div>
+
+  <div *ngIf="!loading">
+
+    <!-- OVERVIEW CARDS -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card primary-stat">
+        <span>Total Funding Raised</span>
+        <h2>₹{{ totalFunding | number:'1.0-2' }}L</h2>
+        <small>Across all startups</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Total Startups</span>
+        <h2>{{ totalStartups }}</h2>
+        <small>Participating startups</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Total Investors</span>
+        <h2>{{ totalInvestors }}</h2>
+        <small>Unique investors</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Transactions</span>
+        <h2>{{ totalTransactions }}</h2>
+        <small>Recorded investment entries</small>
+      </div>
+
+    </div>
+
+    <!-- DAY WISE FUNDING -->
+
+    <div class="section-heading">
+      <div>
+        <h2>Day-wise Funding</h2>
+        <p>Compare total funding raised on each event day.</p>
+      </div>
+    </div>
+
+    <div class="day-grid">
+
+      <div class="day-card">
+        <div class="day-title">
+          <span>DAY 1</span>
+          <strong>₹{{ day1Funding | number:'1.0-2' }}L</strong>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill day-one"
+            [style.width.%]="totalFunding > 0 ? (day1Funding / totalFunding) * 100 : 0">
+          </div>
+        </div>
+
+        <small>
+          {{ totalFunding > 0 ? ((day1Funding / totalFunding) * 100 | number:'1.0-1') : 0 }}%
+          of total funding
+        </small>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title">
+          <span>DAY 2</span>
+          <strong>₹{{ day2Funding | number:'1.0-2' }}L</strong>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill day-two"
+            [style.width.%]="totalFunding > 0 ? (day2Funding / totalFunding) * 100 : 0">
+          </div>
+        </div>
+
+        <small>
+          {{ totalFunding > 0 ? ((day2Funding / totalFunding) * 100 | number:'1.0-1') : 0 }}%
+          of total funding
+        </small>
+      </div>
+
+    </div>
+
+    <!-- STARTUP REPORTS -->
+
+    <div class="section-heading startup-heading">
+      <div>
+        <h2>Startup-wise Reports</h2>
+        <p>Funding performance of individual startups.</p>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="filter-card">
+
+      <input
+        type="text"
+        [(ngModel)]="search"
+        placeholder="Search startup...">
+
+      <select [(ngModel)]="selectedDay">
+        <option value="ALL">All Days</option>
+        <option value="1">Day 1</option>
+        <option value="2">Day 2</option>
+      </select>
+
+    </div>
+
+    <!-- STARTUP TABLE -->
+
+    <div class="table-card">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>STARTUP</th>
+            <th>DAY</th>
+            <th>FUNDING RAISED</th>
+            <th>TARGET</th>
+            <th>PROGRESS</th>
+            <th>STATUS</th>
+            <th>REPORT</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let startup of filteredStartups">
+
+            <td>
+              <div class="startup-cell">
+
+                <div class="avatar">
+                  {{ startup.name.charAt(0).toUpperCase() }}
+                </div>
+
+                <strong>{{ startup.name }}</strong>
+
+              </div>
+            </td>
+
+            <td>Day {{ startup.day }}</td>
+
+            <td class="funding">
+              ₹{{ startup.total_bid || 0 }}L
+            </td>
+
+            <td>
+              ₹{{ startup.target_amount || 0 }}L
+            </td>
+
+            <td>
+              <div class="progress-cell">
+
+                <div class="progress-track">
+                  <div
+                    class="progress-fill"
+                    [style.width.%]="getFundingPercentage(startup)">
+                  </div>
+                </div>
+
+                <small>
+                  {{ getFundingPercentage(startup) | number:'1.0-0' }}%
+                </small>
+
+              </div>
+            </td>
+
+            <td>
+              <span class="status-badge">
+                {{ startup.status }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                class="download-btn"
+                (click)="downloadReport(startup.id, startup.name)">
+                ↓ CSV
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredStartups.length === 0">
+            <td colspan="7" class="empty">
+              No startup reports found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

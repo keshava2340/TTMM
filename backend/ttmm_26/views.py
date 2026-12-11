@@ -191,9 +191,20 @@ def get_funded_investors(request):
 @api_view(["GET"])
 def funding_fetch(request):
     control = PortalControl.objects.get(control_name="ttmm")
-    startup = Startup.objects.filter(pk=control.current_startup.pk)
-    start_ser = serializers.StartupFetchSerializer(startup, many=True)
-    return Response(start_ser.data)
+
+    if control.current_startup is None:
+        return Response([])
+
+    startup = Startup.objects.filter(
+        pk=control.current_startup.pk
+    )
+
+    serializer = serializers.StartupFetchSerializer(
+        startup,
+        many=True
+    )
+
+    return Response(serializer.data)
 
 
 @api_view(["GET"])
