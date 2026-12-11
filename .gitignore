@@ -12,8 +12,6 @@ backend/media/
 backend/staticfiles/
 
 # Environment variables and secrets
-.env
-.env.*
 !.env.example
 
 # Node / Angular
@@ -23,9 +21,10 @@ frontend/.angular/
 frontend/coverage/
 
 # IDE
-.vscode/
 .idea/
 
 # Operating system
 .DS_Store
 Thumbs.db
+config.bat
+node_modules
