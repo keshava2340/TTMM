@@ -52,10 +52,6 @@
         </h1>
       </div>
 
-      <div class="live-pill" [class.closed]="!biddingLive">
-        <span></span>
-        {{ biddingLive ? 'LIVE BIDDING' : 'ROUND NOT LIVE' }}
-      </div>
     </div>
 
     <!-- CURRENT STARTUP -->
@@ -63,11 +59,6 @@
       *ngIf="currentStartup as startup; else noStartup"
       class="startup-card"
     >
-      <div class="startup-topline">
-        <span class="section-label">CURRENT PITCH</span>
-        <span class="startup-day">DAY {{ startup.day }}</span>
-      </div>
-
       <!-- STARTUP INFORMATION -->
       <div class="startup-main">
         <div class="startup-copy">
@@ -79,7 +70,7 @@
         </div>
 
         <div class="funding-total">
-          <span>TOTAL COMMITTED</span>
+          <span>RAISED SO FAR</span>
           <strong>
             ₹{{ startup.total_bid | number:'1.0-0' }}<small>L</small>
           </strong>
@@ -89,7 +80,7 @@
       <!-- FUNDING PROGRESS -->
       <div class="progress-block">
         <div class="progress-caption">
-          <span>Funding Progress</span>
+          <span>Funding progress</span>
         </div>
 
         <div class="progress-track">
@@ -97,7 +88,7 @@
         </div>
 
         <div class="progress-foot">
-          <span>{{ progress | number:'1.0-0' }}% of target reached</span>
+          <span>{{ progress | number:'1.0-0' }}% raised</span>
           <span>Target: ₹{{ portal?.required_bidding_amount || 0 }}L</span>
         </div>
       </div>
@@ -105,7 +96,7 @@
       <!-- INVESTOR COMMITMENT -->
       <div class="bid-panel">
         <div class="commitment-info">
-          <span class="section-label">YOUR COMMITMENT</span>
+          <span class="section-label">YOUR BID</span>
 
           <strong class="your-bid">
             ₹{{ currentBid | number:'1.0-0' }}<small>L</small>
@@ -115,24 +106,24 @@
 
         <!-- BID FORM -->
         <form (ngSubmit)="onSubmitBid()">
-          <label for="bidAmount">
-  Bid Amount <span class="unit-label">(₹ Lakhs)</span>
-</label>
+          <label for="bidAmount">Bid amount <span class="unit-label">(&#8377; lakh)</span></label>
 
           <div class="bid-input-row">
             <div class="amount-input">
+              <button class="amount-step" type="button" aria-label="Decrease bid by 1 lakh" (click)="adjustBid(-1)" [disabled]="!biddingLive || isSubmitting">−</button>
               <span>₹</span>
 
               <input
                 id="bidAmount"
                 type="number"
-                autofocus
                 min="1"
-                step="5"
+                step="1"
                 [(ngModel)]="bidAmount"
                 name="bidAmount"
-                placeholder="e.g. 10"
+                placeholder="Enter amount"
+                [disabled]="!biddingLive || isSubmitting"
               />
+              <button class="amount-step" type="button" aria-label="Increase bid by 1 lakh" (click)="adjustBid(1)" [disabled]="!biddingLive || isSubmitting">+</button>
             </div>
 
             <button
@@ -142,15 +133,24 @@
                 !biddingLive ||
                 !bidAmount ||
                 bidAmount < 1 ||
+                bidAmount === currentBid ||
                 isSubmitting
               "
             >
-              {{ isSubmitting ? 'Submitting...' : 'Update Bid' }}
+              {{ isSubmitting ? 'Saving…' : 'Place bid' }}
             </button>
           </div>
 
           <small class="input-hint">
-            Your latest bid replaces your previous bid.
+            <ng-container *ngIf="bidAmount === currentBid && currentBid > 0; else newBidHint">
+              This is already your current bid.
+            </ng-container>
+            <ng-template #newBidHint>
+            <ng-container *ngIf="bidAmount && bidAmount >= 1; else bidHint">
+              After this bid: ₹{{ projectedTotal | number:'1.0-0' }}L raised
+            </ng-container>
+            <ng-template #bidHint>Your new bid replaces your previous bid.</ng-template>
+            </ng-template>
           </small>
         </form>
       </div>
@@ -160,9 +160,9 @@
     <ng-template #noStartup>
       <section class="empty-state">
         <div class="empty-symbol">◷</div>
-        <span class="section-label">BETWEEN PITCHES</span>
-        <h2>No startup is on stage right now.</h2>
-        <p>The next pitch will appear here automatically.</p>
+        <span class="section-label">NO LIVE PITCH</span>
+        <h2>There’s no startup on stage right now.</h2>
+        <p>The next pitch will appear here.</p>
       </section>
     </ng-template>
 

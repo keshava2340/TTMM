@@ -5,6 +5,8 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path("token", views.CustomTokenObtainPairView.as_view(), name="token_obtain"),
+    path("local_demo_login", views.local_demo_login, name="local_demo_login"),
+    path("local_investor_options", views.local_investor_options, name="local_investor_options"),
     path("bidding", views.bidding, name="bidding"),
     path("portal_control", views.portal_control, name="portal_control"),
     path("portal_settings", views.portal_settings, name="portal_settings"),

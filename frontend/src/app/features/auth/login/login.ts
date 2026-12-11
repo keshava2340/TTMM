@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import Swal from 'sweetalert2';
 import { ApiService } from '../../../core/services/api.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -11,20 +12,87 @@ import { ApiService } from '../../../core/services/api.service';
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   username = '';
+  investorName = '';
   password = '';
   isLoading = false;
+  isLoadingDemoUsers = false;
+  demoLoginUnavailable = false;
+  demoInvestors: { username: string; name: string }[] = [];
+  selectedDemoUsername = '';
+  showDemoSuggestions = false;
+  showAllDemoInvestors = false;
   showPassword = false;
+  readonly isLocalDemoLogin = environment.localDemoLoginEnabled;
+
+  get filteredDemoInvestors(): { username: string; name: string }[] {
+    if (this.showAllDemoInvestors) return this.demoInvestors;
+
+    const query = this.investorName.trim().toLowerCase();
+    return this.demoInvestors.filter(investor =>
+      investor.name.toLowerCase().includes(query)
+    );
+  }
+
+  onInvestorNameChange(name: string): void {
+    this.selectedDemoUsername = '';
+    this.showAllDemoInvestors = false;
+    this.username = this.isLocalDemoLogin ? '' : name.trim();
+  }
+
+  selectDemoInvestor(investor: { username: string; name: string }): void {
+    this.investorName = investor.name;
+    this.username = investor.username;
+    this.selectedDemoUsername = investor.username;
+    this.showDemoSuggestions = false;
+    this.showAllDemoInvestors = false;
+  }
+
+  closeDemoSuggestions(): void {
+    this.showDemoSuggestions = false;
+    this.showAllDemoInvestors = false;
+  }
+
+  toggleDemoSuggestions(): void {
+    this.showDemoSuggestions = !this.showDemoSuggestions;
+    this.showAllDemoInvestors = this.showDemoSuggestions;
+  }
 
   constructor(private api: ApiService, private router: Router) {}
 
+  ngOnInit(): void {
+    if (!this.isLocalDemoLogin) return;
+
+    this.isLoadingDemoUsers = true;
+    this.api.getLocalInvestorOptions().subscribe({
+      next: (response) => {
+        this.demoInvestors = response;
+        this.isLoadingDemoUsers = false;
+      },
+      error: () => {
+        this.demoLoginUnavailable = true;
+        this.isLoadingDemoUsers = false;
+      }
+    });
+  }
+
   onLogin() {
-    if (!this.username.trim() || !this.password) return;
+    const username = this.isLocalDemoLogin
+      ? this.selectedDemoUsername
+      : this.username.trim();
+    if (
+      !username ||
+      (!this.isLocalDemoLogin && !this.password)
+    ) return;
 
     this.isLoading = true;
 
-    this.api.login(this.username.trim(), this.password).subscribe({
+    const loginRequest = this.isLocalDemoLogin
+      ? this.api.loginLocalInvestor(username)
+      : this.api.login(username, this.password);
+
+    loginRequest.subscribe({
       next: (tokens) => {
         localStorage.setItem('ttmm_access', tokens.access);
         localStorage.setItem('ttmm_refresh', tokens.refresh);
@@ -39,7 +107,7 @@ export class LoginComponent {
             localStorage.removeItem('ttmm_refresh');
             this.isLoading = false;
 
-            this.username = '';
+            if (!this.isLocalDemoLogin) this.username = '';
             this.password = '';
 
             Swal.fire({
@@ -61,27 +129,28 @@ export class LoginComponent {
       error: (error) => {
         this.isLoading = false;
 
-        // Clear both input fields after failed login
-        this.username = '';
+        if (!this.isLocalDemoLogin) this.username = '';
         this.password = '';
 
-Swal.fire({
-  icon: 'error',
-  title: 'Sign in failed',
-  text: error?.status === 401
-    ? 'Check your username and password.'
-    : 'The server could not complete sign in. Please try again.',
-  background: '#211d18',
-  color: '#f4eee4',
-  confirmButtonText: 'TRY AGAIN',
-  customClass: {
-    popup: 'ttmm-alert-popup',
-    title: 'ttmm-alert-title',
-    htmlContainer: 'ttmm-alert-text',
-    confirmButton: 'ttmm-alert-button'
-  },
-  buttonsStyling: false
-});
+        Swal.fire({
+          icon: 'error',
+          title: 'Sign in failed',
+          text: error?.status === 401
+            ? this.isLocalDemoLogin
+              ? 'That investor account is unavailable. Refresh the investor list and try again.'
+              : 'Check your username and password.'
+            : 'The server could not complete sign in. Please try again.',
+          background: '#211d18',
+          color: '#f4eee4',
+          confirmButtonText: 'TRY AGAIN',
+          customClass: {
+            popup: 'ttmm-alert-popup',
+            title: 'ttmm-alert-title',
+            htmlContainer: 'ttmm-alert-text',
+            confirmButton: 'ttmm-alert-button'
+          },
+          buttonsStyling: false
+        });
       }
     });
   }

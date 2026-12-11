@@ -3,14 +3,11 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 from django.apps import apps
 
+from ttmm_26.demo_accounts import DEMO_USERS
+
 
 class Command(BaseCommand):
     help = "Create two local-only TTMM demo investor accounts for testing."
-
-    DEMO_USERS = [
-        ("ttmm_demo_1", "TTMMdemo#2026A", "Demo Investor One"),
-        ("ttmm_demo_2", "TTMMdemo#2026B", "Demo Investor Two"),
-    ]
 
     def handle(self, *args, **options):
         if not settings.DEBUG:
@@ -18,7 +15,7 @@ class Command(BaseCommand):
 
         User = get_user_model()
         Investor = apps.get_model("ttmm_26", "Investor")
-        for username, password, investor_name in self.DEMO_USERS:
+        for username, password, investor_name in DEMO_USERS:
             user, created = User.objects.get_or_create(username=username)
             user.set_password(password)
             user.is_active = True

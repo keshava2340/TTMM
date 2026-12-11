@@ -34,6 +34,42 @@ export class ApiService {
     );
   }
 
+  getDemoLoginUsers(): Observable<{
+    usernames: string[];
+    investors?: { username: string; name: string }[];
+  }> {
+    return this.http.get<{
+      usernames: string[];
+      investors?: { username: string; name: string }[];
+    }>(
+      `${this.baseUrl}local_demo_login`
+    );
+  }
+
+  getLocalInvestorOptions(): Observable<{
+    username: string;
+    name: string;
+  }[]> {
+    return this.http.get<{
+      username: string;
+      name: string;
+    }[]>(`${this.baseUrl}local_investor_options`);
+  }
+
+  loginLocalInvestor(username: string): Observable<{ access: string; refresh: string }> {
+    return this.http.post<{ access: string; refresh: string }>(
+      `${this.baseUrl}local_investor_options`,
+      { username }
+    );
+  }
+
+  loginDemo(username: string): Observable<{ access: string; refresh: string }> {
+    return this.http.post<{ access: string; refresh: string }>(
+      `${this.baseUrl}local_demo_login`,
+      { username }
+    );
+  }
+
   getPortalControl(): Observable<PortalControl> {
     return this.http.get<PortalControl>(
       `${this.baseUrl}portal_control`

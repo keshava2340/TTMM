@@ -54,6 +54,16 @@ export class InvestorComponent implements OnInit, OnDestroy {
       : 0;
   }
 
+  get projectedTotal(): number {
+    const raised = this.currentStartup?.total_bid || 0;
+    return Math.max(0, raised - this.currentBid + (this.bidAmount || 0));
+  }
+
+  adjustBid(change: number): void {
+    if (!this.biddingLive || this.isSubmitting) return;
+    this.bidAmount = Math.max(1, (this.bidAmount || 0) + change);
+  }
+
   ngOnInit(): void {
 
     // Load cached profile immediately while the API request is running.
@@ -104,6 +114,9 @@ export class InvestorComponent implements OnInit, OnDestroy {
       next: r => {
         if (r.success && r.has_bid) {
           this.currentBid = r.bid || 0;
+          if (this.bidAmount === null) {
+            this.bidAmount = this.currentBid;
+          }
         }
       },
       error: e => console.error('Funding lookup failed', e)
@@ -151,7 +164,8 @@ onProfileImageError(): void {
       !this.currentStartup ||
       !this.biddingLive ||
       this.bidAmount === null ||
-      this.bidAmount < 1
+      this.bidAmount < 1 ||
+      (this.currentBid > 0 && this.bidAmount === this.currentBid)
     ) return;
 
     this.isSubmitting = true;
@@ -166,7 +180,7 @@ onProfileImageError(): void {
           this.currentStartup.total_bid = r.total_bid;
         }
 
-        this.bidAmount = null;
+        this.bidAmount = this.currentBid;
         this.isSubmitting = false;
 
         Swal.fire({

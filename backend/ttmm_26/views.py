@@ -1,7 +1,10 @@
 from django.shortcuts import render
 from .models import *
+from .demo_accounts import DEMO_USERNAMES
+from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from rest_framework.decorators import api_view, permission_classes
+from rest_framework_simplejwt.tokens import RefreshToken
 from typing import OrderedDict
 from django.http.response import JsonResponse
 from rest_framework.parsers import JSONParser
@@ -34,6 +37,63 @@ class CustomTokenObtainPairView(TokenObtainPairView):
             #     secure=request.is_secure(),
             # )
         return response
+
+
+@api_view(["GET", "POST"])
+@permission_classes([AllowAny])
+def local_demo_login(request):
+    if not settings.DEBUG:
+        return Response(status=404)
+
+    demo_users = User.objects.filter(
+        username__in=DEMO_USERNAMES,
+        is_active=True,
+        ttmm_26_investor__isnull=False,
+    )
+
+    if request.method == "GET":
+        usernames = demo_users.order_by("username").values_list("username", flat=True)
+        return Response({"usernames": list(usernames)})
+
+    username = request.data.get("username")
+    if not isinstance(username, str) or username not in DEMO_USERNAMES:
+        return Response({"detail": "Invalid demo account."}, status=401)
+
+    try:
+        user = demo_users.get(username=username)
+    except User.DoesNotExist:
+        return Response({"detail": "Invalid demo account."}, status=401)
+
+    refresh = RefreshToken.for_user(user)
+    return Response({"refresh": str(refresh), "access": str(refresh.access_token)})
+
+
+@api_view(["GET", "POST"])
+@permission_classes([AllowAny])
+def local_investor_options(request):
+    if not settings.DEBUG:
+        return Response(status=404)
+
+    investors = Investor.objects.select_related("user").filter(
+        user__is_active=True
+    ).order_by("name")
+
+    if request.method == "POST":
+        username = request.data.get("username")
+        investor = investors.filter(user__username=username).first()
+        if investor is None:
+            return Response({"detail": "Invalid investor account."}, status=401)
+
+        refresh = RefreshToken.for_user(investor.user)
+        return Response({"refresh": str(refresh), "access": str(refresh.access_token)})
+
+    return Response([
+        {
+            "username": investor.user.username,
+            "name": investor.name,
+        }
+        for investor in investors
+    ])
 
 
 @api_view(["POST"])

@@ -24,6 +24,8 @@ Demo investor accounts (local testing only):
 - `ttmm_demo_1` / `TTMMdemo#2026A`
 - `ttmm_demo_2` / `TTMMdemo#2026B`
 
+In local development, the frontend login offers these demo investors in a dropdown and does not ask for a password. This shortcut only works while Django `DEBUG=True`, and only for the two demo accounts above; normal password authentication remains enabled for other environments.
+
 The demo command refuses to run when `DEBUG=False`. Remove these accounts before deployment. Demo accounts are not production credentials.
 
 ## Start the frontend (second terminal)

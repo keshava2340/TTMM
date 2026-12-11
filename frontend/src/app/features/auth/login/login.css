@@ -116,7 +116,8 @@
   font-weight: 700;
 }
 
-.login-card input {
+.login-card input,
+.login-card select {
   width: 100%;
   min-height: 56px;
   padding: 15px 16px;
@@ -130,13 +131,89 @@
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.login-card input:focus {
+.login-card select {
+  color-scheme: dark;
+}
+
+.login-card input:focus,
+.login-card select:focus {
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(230, 163, 48, 0.09);
 }
 
 .login-card input::placeholder {
   color: #81776e;
+}
+
+.email-field {
+  position: relative;
+}
+
+.login-card input.has-demo-dropdown {
+  padding-right: 48px;
+}
+
+.demo-dropdown-toggle {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 44px;
+  height: 54px;
+  color: #e7bd76;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.demo-dropdown-toggle:hover,
+.demo-dropdown-toggle:focus-visible {
+  color: #ffe0a0;
+  outline: none;
+}
+
+.demo-suggestions {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  background: #242321;
+  border: 1px solid rgba(230, 163, 48, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.demo-suggestions button {
+  display: block;
+  width: 100%;
+  padding: 11px 15px;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.demo-suggestions button:hover,
+.demo-suggestions button:focus-visible {
+  color: #17120c;
+  background: var(--gold-light);
+  outline: none;
+}
+
+.demo-login-note {
+  margin: 10px 0 0;
+  color: #c0b7aa;
+  font-size: 13px;
+}
+
+.email-error {
+  margin: 8px 0 0;
+  color: #f09a8f;
+  font-size: 13px;
 }
 
 .password-wrap {
@@ -321,7 +398,8 @@
     font-size: 13px;
   }
 
-  .login-card input {
+  .login-card input,
+  .login-card select {
     min-height: 54px;
     font-size: 14px;
   }

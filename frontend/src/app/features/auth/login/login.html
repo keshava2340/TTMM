@@ -15,44 +15,85 @@
     <section class="login-card">
       <p class="card-kicker">INVESTOR LOGIN</p>
 
-      <form (ngSubmit)="onLogin()">
-        <label for="username">Username</label>
-        <input
-          id="username"
-          type="text"
-          [(ngModel)]="username"
-          name="username"
-          autocomplete="username"
-          placeholder="Enter your username"
-          required
-        />
-
-        <label for="password">Password</label>
-        <div class="password-wrap">
+      <form (ngSubmit)="onLogin()" novalidate>
+        <label for="username">Name</label>
+        <div class="email-field">
           <input
-            id="password"
-            [type]="showPassword ? 'text' : 'password'"
-            [(ngModel)]="password"
-            name="password"
-            autocomplete="current-password"
-            placeholder="Enter your password"
+            id="username"
+            [class.has-demo-dropdown]="isLocalDemoLogin"
+            type="text"
+            [(ngModel)]="investorName"
+            name="username"
+            (ngModelChange)="onInvestorNameChange($event)"
+            [attr.autocomplete]="isLocalDemoLogin ? 'off' : 'username'"
+            placeholder="Enter your name"
+            [disabled]="isLoading || isLoadingDemoUsers"
+            (focus)="showDemoSuggestions = true"
+            (blur)="closeDemoSuggestions()"
             required
           />
-
           <button
+            *ngIf="isLocalDemoLogin"
             type="button"
-            class="reveal"
-            (click)="showPassword = !showPassword"
-            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
-          >
-            {{ showPassword ? 'Hide' : 'Show' }}
-          </button>
+            class="demo-dropdown-toggle"
+            aria-label="Show investor names"
+            [attr.aria-expanded]="showDemoSuggestions"
+            (mousedown)="$event.preventDefault()"
+            (click)="toggleDemoSuggestions()"
+          >▾</button>
+          <div class="demo-suggestions" *ngIf="isLocalDemoLogin && showDemoSuggestions && filteredDemoInvestors.length">
+            <button
+              type="button"
+              *ngFor="let demoInvestor of filteredDemoInvestors"
+              (mousedown)="$event.preventDefault()"
+              (click)="selectDemoInvestor(demoInvestor)"
+            >{{ demoInvestor.name }}</button>
+          </div>
         </div>
+
+
+        <p *ngIf="isLocalDemoLogin && isLoadingDemoUsers" class="demo-login-note">
+          Loading investors…
+        </p>
+        <p *ngIf="isLocalDemoLogin && demoLoginUnavailable" class="demo-login-note" role="alert">
+          Investor names are unavailable. Make sure the local backend is running.
+        </p>
+        <p
+          *ngIf="isLocalDemoLogin && !isLoadingDemoUsers && !demoLoginUnavailable && demoInvestors.length === 0"
+          class="demo-login-note"
+          role="status"
+        >
+          No active investors found in the backend.
+        </p>
+
+        <ng-container *ngIf="!isLocalDemoLogin">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+            />
+
+            <button
+              type="button"
+              class="reveal"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </ng-container>
 
         <button
           class="primary-button sign-in"
           type="submit"
-          [disabled]="!username.trim() || !password || isLoading"
+          [disabled]="!(isLocalDemoLogin ? selectedDemoUsername : username.trim()) || (!isLocalDemoLogin && !password) || isLoading || isLoadingDemoUsers"
         >
           {{ isLoading ? 'Signing in…' : 'Enter investor portal' }}
         </button>

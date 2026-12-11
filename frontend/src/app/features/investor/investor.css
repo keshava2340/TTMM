@@ -1840,3 +1840,79 @@
   color: #d9ad62;
   font-weight: 600;
 }
+
+/* Compact bid stepper keeps the amount easy to adjust without hiding the form. */
+.amount-step {
+  flex: 0 0 42px;
+  width: 42px;
+  min-height: 46px;
+  border: 0;
+  color: #d9ad62;
+  background: transparent;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.amount-step:hover:not(:disabled) {
+  background: rgba(217, 173, 98, 0.12);
+}
+
+.amount-step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.amount-input input {
+  flex: 1 1 auto;
+  min-height: 46px;
+  padding: 8px 4px;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.amount-input input::-webkit-inner-spin-button,
+.amount-input input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.amount-input > span {
+  flex: 0 0 24px;
+  padding: 0;
+  text-align: center;
+  font-size: 16px;
+}
+
+.amount-input {
+  min-height: 50px;
+  align-items: center;
+  gap: 2px;
+}
+
+.amount-step:focus-visible,
+.amount-input input:focus-visible {
+  outline: 2px solid #e7bd76;
+  outline-offset: -3px;
+}
+
+@media (max-width: 650px) {
+  .bid-panel {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .bid-input-row {
+    flex-wrap: wrap;
+  }
+
+  .amount-input {
+    flex: 1 1 100%;
+  }
+
+  .primary-button {
+    flex: 1 1 100%;
+  }
+}
