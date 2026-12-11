@@ -10,7 +10,6 @@
       />
     </a>
 
-
     <div class="header-right">
       <div class="investor-profile">
         <div class="profile-image">
@@ -51,7 +50,6 @@
           Investor <em>Dashboard</em>
         </h1>
       </div>
-
     </div>
 
     <!-- CURRENT STARTUP -->
@@ -59,6 +57,7 @@
       *ngIf="currentStartup as startup; else noStartup"
       class="startup-card"
     >
+
       <!-- STARTUP INFORMATION -->
       <div class="startup-main">
         <div class="startup-copy">
@@ -71,6 +70,7 @@
 
         <div class="funding-total">
           <span>RAISED SO FAR</span>
+
           <strong>
             ₹{{ startup.total_bid | number:'1.0-0' }}<small>L</small>
           </strong>
@@ -79,6 +79,7 @@
 
       <!-- FUNDING PROGRESS -->
       <div class="progress-block">
+
         <div class="progress-caption">
           <span>Funding progress</span>
         </div>
@@ -88,29 +89,51 @@
         </div>
 
         <div class="progress-foot">
-          <span>{{ progress | number:'1.0-0' }}% raised</span>
-          <span>Target: ₹{{ portal?.required_bidding_amount || 0 }}L</span>
+          <span>
+            {{ progress | number:'1.0-0' }}% raised
+          </span>
+
+          <!-- INDIVIDUAL STARTUP TARGET -->
+          <span>
+            Target: ₹{{ startup.target_amount }}L
+          </span>
         </div>
+
       </div>
 
       <!-- INVESTOR COMMITMENT -->
       <div class="bid-panel">
+
         <div class="commitment-info">
           <span class="section-label">YOUR BID</span>
 
           <strong class="your-bid">
             ₹{{ currentBid | number:'1.0-0' }}<small>L</small>
           </strong>
-
         </div>
 
         <!-- BID FORM -->
         <form (ngSubmit)="onSubmitBid()">
-          <label for="bidAmount">Bid amount <span class="unit-label">(&#8377; lakh)</span></label>
+
+          <label for="bidAmount">
+            Bid amount
+            <span class="unit-label">(₹ lakh)</span>
+          </label>
 
           <div class="bid-input-row">
+
             <div class="amount-input">
-              <button class="amount-step" type="button" aria-label="Decrease bid by 1 lakh" (click)="adjustBid(-1)" [disabled]="!biddingLive || isSubmitting">−</button>
+
+              <button
+                class="amount-step"
+                type="button"
+                aria-label="Decrease bid by 1 lakh"
+                (click)="adjustBid(-1)"
+                [disabled]="!biddingLive || isSubmitting"
+              >
+                −
+              </button>
+
               <span>₹</span>
 
               <input
@@ -123,7 +146,17 @@
                 placeholder="Enter amount"
                 [disabled]="!biddingLive || isSubmitting"
               />
-              <button class="amount-step" type="button" aria-label="Increase bid by 1 lakh" (click)="adjustBid(1)" [disabled]="!biddingLive || isSubmitting">+</button>
+
+              <button
+                class="amount-step"
+                type="button"
+                aria-label="Increase bid by 1 lakh"
+                (click)="adjustBid(1)"
+                [disabled]="!biddingLive || isSubmitting"
+              >
+                +
+              </button>
+
             </div>
 
             <button
@@ -139,39 +172,58 @@
             >
               {{ isSubmitting ? 'Saving…' : 'Place bid' }}
             </button>
+
           </div>
 
           <small class="input-hint">
-            <ng-container *ngIf="bidAmount === currentBid && currentBid > 0; else newBidHint">
+
+            <ng-container
+              *ngIf="bidAmount === currentBid && currentBid > 0; else newBidHint"
+            >
               This is already your current bid.
             </ng-container>
+
             <ng-template #newBidHint>
-            <ng-container *ngIf="bidAmount && bidAmount >= 1; else bidHint">
-              After this bid: ₹{{ projectedTotal | number:'1.0-0' }}L raised
-            </ng-container>
-            <ng-template #bidHint>Your new bid replaces your previous bid.</ng-template>
+
+              <ng-container
+                *ngIf="bidAmount && bidAmount >= 1; else bidHint"
+              >
+                After this bid: ₹{{ projectedTotal | number:'1.0-0' }}L raised
+              </ng-container>
+
+              <ng-template #bidHint>
+                Your new bid replaces your previous bid.
+              </ng-template>
+
             </ng-template>
+
           </small>
+
         </form>
       </div>
+
     </section>
 
     <!-- NO ACTIVE STARTUP -->
     <ng-template #noStartup>
       <section class="empty-state">
+
         <div class="empty-symbol">◷</div>
+
         <span class="section-label">NO LIVE PITCH</span>
+
         <h2>There’s no startup on stage right now.</h2>
+
         <p>The next pitch will appear here.</p>
+
       </section>
     </ng-template>
 
     <!-- FOOTER -->
     <footer class="portal-footer">
-
-<a routerLink="/public" class="public-dashboard-link">
-  <span>VIEW PUBLIC DASHBOARD</span>
-</a>
+      <a routerLink="/public" class="public-dashboard-link">
+        <span>VIEW PUBLIC DASHBOARD</span>
+      </a>
     </footer>
 
   </section>

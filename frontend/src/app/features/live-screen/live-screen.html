@@ -1,4 +1,7 @@
-<div class="live-screen" [class.target-reached]="totalFunding >= 35">
+<div
+  class="live-screen"
+  [class.target-reached]="targetReached"
+  [class.expanded-scale]="hasExpandedScale">
 
   <!-- WAITING SCREEN -->
   <div class="waiting-screen" *ngIf="!startup">
@@ -8,104 +11,143 @@
   <!-- MAIN LIVE SCREEN -->
   <div class="screen-content" *ngIf="startup">
 
-    <!-- STARTUP LOGO AND NAME -->
-    <section class="startup-section">
+    <!-- TOP 58%: STARTUP AND FUNDING -->
+    <div class="top-stage">
 
-      <div class="startup-logo" *ngIf="startup.image">
-        <img
-          [src]="getStartupImageUrl(startup.image)"
-          [alt]="startup.name">
-      </div>
+      <!-- STARTUP NAME AND LOGO -->
+      <section class="startup-section">
 
-      <div
-        class="startup-logo placeholder-logo"
-        *ngIf="!startup.image">
-        {{ startup.name.charAt(0) }}
-      </div>
+        <div class="startup-logo" *ngIf="startup.image">
+          <img
+            [src]="getStartupImageUrl(startup.image)"
+            [alt]="startup.name">
+        </div>
 
-      <h1 class="startup-name">
-        {{ startup.name }}
-      </h1>
+        <h1 class="startup-name">
+          {{ startup.name }}
+        </h1>
 
-    </section>
+      </section>
 
-    <!-- FUNDING SECTION -->
-    <section class="funding-section">
+      <!-- FUNDING SECTION -->
+      <section class="funding-section">
 
-      <p class="funding-label">
-        CURRENT BID AMOUNT
-      </p>
+        <p class="funding-label">
+          CURRENT BID AMOUNT
+        </p>
 
-      <!-- TOTAL FUNDING -->
-      <div class="funding-amount">
-        <span class="currency-symbol">₹</span>
-        <span>{{ totalFunding }}</span>
-        <span class="amount-unit">L</span>
-      </div>
+        <!-- TOTAL FUNDING -->
+        <div class="funding-amount">
 
-      <!-- FUNDING PROGRESS BAR -->
-      <div class="funding-progress">
+          <span class="currency-symbol">₹</span>
 
-        <div
-          class="progress-track"
-          [class.milestone-flash]="milestoneFlash">
+          <span>{{ totalFunding }}</span>
 
-          <!-- FUNDING FILL -->
+          <span class="amount-unit">L</span>
+
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="funding-progress">
+
           <div
-            class="progress-fill"
-            [style.width.%]="progress">
+            class="progress-track"
+            [class.milestone-flash]="milestoneFlash">
+
+            <div
+              class="progress-fill"
+              [style.width.%]="progress">
+            </div>
+
+          </div>
+
+          <!-- PROGRESS LABELS -->
+          <div class="milestone-caption">
+
+            <span class="zero-label">
+              0L
+            </span>
+
+            <!-- Original target -->
+            <span class="target-badge">
+              {{ targetFunding }}L
+            </span>
+
+            <!-- Maximum after expansion -->
+            <span
+              class="maximum-badge"
+              [class.visible]="hasExpandedScale">
+
+              {{ targetFunding * 2 }}L
+
+            </span>
+
           </div>
 
         </div>
 
-        <!-- 35L MILESTONE LABEL -->
-        <div class="milestone-caption">
-          <span>35L</span>
-        </div>
+      </section>
 
-      </div>
+    </div>
 
-    </section>
-
-    <!-- INVESTORS SECTION -->
+    <!-- BOTTOM 42%: INVESTORS -->
     <section class="investors-section">
 
       <div class="investors-heading">
         <h2>INVESTORS</h2>
       </div>
 
-      <div class="investors-grid" *ngIf="investors.length > 0">
+      <!-- INVESTOR CARDS -->
+      <div
+        class="investors-grid"
+        *ngIf="investors.length > 0">
 
         <div
           class="investor-card"
           [class.has-invested]="investor.amount > 0"
           *ngFor="let investor of investors">
 
-          <!-- INVESTOR IMAGE -->
-          <div class="investor-avatar" *ngIf="investor.image">
+          <!-- Investor image -->
+          <div
+            class="investor-avatar"
+            *ngIf="investor.image">
+
             <img
               [src]="getStartupImageUrl(investor.image)"
               [alt]="investor.name">
+
           </div>
-          <!-- INVESTOR PLACEHOLDER -->
+
+          <!-- Placeholder -->
           <div
             class="investor-avatar avatar-placeholder"
             *ngIf="!investor.image">
-            {{ investor.name.charAt(0) }}
+
+            {{ investor.name.charAt(0).toUpperCase() }}
+
           </div>
 
-          <!-- INVESTOR NAME -->
+          <!-- Investor name -->
           <span class="investor-name">
             {{ investor.name }}
+          </span>
+
+          <!-- Investor amount -->
+          <span class="investor-amount">
+            ₹{{ investor.amount }}L
           </span>
 
         </div>
 
       </div>
 
-      <!-- NO INVESTORS -->
-      <div class="empty-investors" *ngIf="investors.length === 0">
+      <!-- EMPTY STATE -->
+      <div
+        class="empty-investors"
+        *ngIf="investors.length === 0">
+
         <p>Waiting for investors...</p>
+
       </div>
 
     </section>
@@ -113,4 +155,3 @@
   </div>
 
 </div>
-```

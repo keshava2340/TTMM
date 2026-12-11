@@ -12,6 +12,10 @@ interface ScreenInvestor {
   image: string | null;
 }
 
+type StartupWithTarget = Startup & {
+  target_amount?: number;
+};
+
 @Component({
   selector: 'app-live-screen',
   standalone: true,
@@ -21,15 +25,18 @@ interface ScreenInvestor {
 })
 export class LiveScreen implements OnInit, OnDestroy {
 
-  startup: Startup | null = null;
+  startup: StartupWithTarget | null = null;
   investors: ScreenInvestor[] = [];
 
   totalFunding = 0;
-  targetFunding = 70;
+  targetFunding = 35;
 
   milestoneFlash = false;
+  hasExpandedScale = false;
 
   private milestoneFlashTimeout?: ReturnType<typeof setTimeout>;
+  private targetExpansionTimeout?: ReturnType<typeof setTimeout>;
+
   private pollingSubscription?: Subscription;
 
   private currentStartupId: number | null = null;
@@ -37,26 +44,45 @@ export class LiveScreen implements OnInit, OnDestroy {
 
   constructor(private api: ApiService) {}
 
-get progress(): number {
-  return Math.min(100, (this.totalFunding / 35) * 100);
-}
+  get progress(): number {
+    const maxScale = this.hasExpandedScale
+      ? this.targetFunding * 2
+      : this.targetFunding;
 
-  get remainingFunding(): number {
-    return Math.max(0, this.targetFunding - this.totalFunding);
+    if (maxScale <= 0) return 0;
+
+    return Math.min(100, (this.totalFunding / maxScale) * 100);
   }
 
   get targetReached(): boolean {
-    return this.totalFunding >= 35;
+    return this.totalFunding >= this.targetFunding;
   }
 
-  triggerMilestoneFlash(): void {
+  getStartupImageUrl(image: string): string {
+    if (image.startsWith('http')) return image;
+
+    const baseUrl = environment.apiUrl.replace(/\/ttmm26\/?$/, '/');
+    return new URL(image, baseUrl).toString();
+  }
+
+  private resetTargetAnimation(): void {
+    this.hasExpandedScale = false;
     this.milestoneFlash = false;
+
+    if (this.targetExpansionTimeout) {
+      clearTimeout(this.targetExpansionTimeout);
+      this.targetExpansionTimeout = undefined;
+    }
 
     if (this.milestoneFlashTimeout) {
       clearTimeout(this.milestoneFlashTimeout);
+      this.milestoneFlashTimeout = undefined;
     }
+  }
 
-    // Restart the animation reliably.
+  private triggerMilestoneFlash(): void {
+    this.milestoneFlash = false;
+
     setTimeout(() => {
       this.milestoneFlash = true;
 
@@ -67,14 +93,24 @@ get progress(): number {
     }, 30);
   }
 
-  getStartupImageUrl(image: string): string {
-    if (image.startsWith('http')) {
-      return image;
+  // Called ONLY when a new bid crosses the target.
+  private celebrateTargetReached(): void {
+
+    if (this.targetExpansionTimeout || this.hasExpandedScale) {
+      return;
     }
 
-    const baseUrl = environment.apiUrl.replace(/\/ttmm26\/?$/, '/');
+    this.triggerMilestoneFlash();
 
-    return new URL(image, baseUrl).toString();
+    // Keep the bar completely full for 2 seconds.
+    this.targetExpansionTimeout = setTimeout(() => {
+
+      // Now expand the scale from target to double target.
+      this.hasExpandedScale = true;
+
+      this.targetExpansionTimeout = undefined;
+
+    }, 2000);
   }
 
   ngOnInit(): void {
@@ -88,89 +124,109 @@ get progress(): number {
 
         next: portal => {
 
-          this.targetFunding = 70;
-
           const startupId = Number(portal.current_startup);
 
           if (!startupId) {
-
             this.startup = null;
             this.investors = [];
             this.totalFunding = 0;
+            this.targetFunding = 35;
 
             this.currentStartupId = null;
             this.hasLoadedInitialFunding = false;
-            this.milestoneFlash = false;
 
+            this.resetTargetAnimation();
             return;
           }
 
-          // Detect a change in the currently displayed startup.
           if (this.currentStartupId !== startupId) {
-
             this.currentStartupId = startupId;
 
-            this.totalFunding = 0;
+            this.startup = null;
             this.investors = [];
 
-            this.hasLoadedInitialFunding = false;
-            this.milestoneFlash = false;
+            this.totalFunding = 0;
+            this.targetFunding = 35;
 
-            if (this.milestoneFlashTimeout) {
-              clearTimeout(this.milestoneFlashTimeout);
-            }
+            this.hasLoadedInitialFunding = false;
+
+            this.resetTargetAnimation();
           }
 
           this.api.getStartups().subscribe({
 
             next: startups => {
 
-              this.startup =
-                startups.find(s => s.id === startupId) || null;
+              const selectedStartup = startups.find(
+                s => Number(s.id) === startupId
+              ) as StartupWithTarget | undefined;
 
-              if (!this.startup) {
+              this.startup = selectedStartup || null;
 
-                this.investors = [];
-                this.totalFunding = 0;
+              if (!this.startup) return;
 
-                return;
-              }
+              this.targetFunding =
+                Number(this.startup.target_amount) || 35;
 
               this.api.getStartupLeaderboard(startupId).subscribe({
 
                 next: leaderboard => {
 
-                  this.investors = leaderboard.investors.map(investor => ({
+                  this.investors = (leaderboard.investors || []).map(investor => ({
                     name: investor.investor_name,
-                    amount: investor.bid_amount,
-                    image: investor.image
+                    amount: Number(investor.bid_amount) || 0,
+                    image: investor.image || null
                   }));
 
-                  const newFunding = Number(leaderboard.total_bid) || 0;
+                  const newFunding =
+                    Number(leaderboard.total_bid) || 0;
 
-                  // First funding response for this startup.
+                  // Initial load: display the current amount,
+                  // but DO NOT trigger the expansion animation.
                   if (!this.hasLoadedInitialFunding) {
-
                     this.totalFunding = newFunding;
                     this.hasLoadedInitialFunding = true;
-
+                      // If the screen loads with funding already at or above
+                      // the target, start the same 2-second celebration.
+                      if (newFunding >= this.targetFunding) {
+                      this.celebrateTargetReached();
+  }
                     return;
                   }
 
-                  const previousFunding = this.totalFunding;
+const previousFunding = this.totalFunding;
 
-                  this.totalFunding = newFunding;
+this.totalFunding = newFunding;
 
-                  // Trigger only when funding crosses ₹35L.
-                  if (previousFunding < 35 && newFunding >= 35) {
-                    this.triggerMilestoneFlash();
-                  }
+// CASE 1: Bid increases and crosses the target.
+if (
+  previousFunding < this.targetFunding &&
+  newFunding >= this.targetFunding
+) {
+  this.celebrateTargetReached();
+}
 
+// CASE 2: Bid decreases below the target.
+if (
+  previousFunding >= this.targetFunding &&
+  newFunding < this.targetFunding
+) {
+  this.resetTargetAnimation();
+}
+
+// CASE 3: Bid decreases below target while
+// the 2-second celebration timer is running.
+if (
+  previousFunding < this.targetFunding &&
+  newFunding < this.targetFunding &&
+  this.targetExpansionTimeout
+) {
+  this.resetTargetAnimation();
+}
                 },
 
                 error: error => {
                   console.error('Leaderboard loading failed:', error);
-                  this.investors = [];
                 }
 
               });
@@ -190,17 +246,17 @@ get progress(): number {
         }
 
       });
-
   }
 
   ngOnDestroy(): void {
-
     this.pollingSubscription?.unsubscribe();
 
     if (this.milestoneFlashTimeout) {
       clearTimeout(this.milestoneFlashTimeout);
     }
 
+    if (this.targetExpansionTimeout) {
+      clearTimeout(this.targetExpansionTimeout);
+    }
   }
-
 }
